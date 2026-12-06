@@ -1,0 +1,46 @@
+name: 问题反馈（Bug Report）
+description: 反馈在使用 QNote 过程中遇到的异常、崩溃或显示问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 运行平台
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: QNote 版本
+      placeholder: 例如 v0.1.9
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清晰描述发生了什么问题，以及预期应该是什么行为
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 '...'
+        2. 点击 '...'
+        3. 看到报错/异常
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或补充说明
+      description: 如有截图可直接拖入此处（注意遮挡个人隐私内容）
+    validations:
+      required: false

@@ -1,0 +1,29 @@
+name: 功能建议（Feature Request）
+description: 分享你希望 QNote 新增或改进的功能想法
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 目标平台
+      options:
+        - 双端（macOS + Android）
+        - 仅 macOS
+        - 仅 Android
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景与痛点
+      description: 描述你平时在什么场景下会遇到不便，想解决什么问题
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的交互或效果
+      description: 你理想中这个功能应该怎么运作？（也可附上参考案例或草图）
+    validations:
+      required: false
