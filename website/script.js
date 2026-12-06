@@ -12,7 +12,7 @@
   const description = document.getElementById("tour-description");
   const original = document.getElementById("tour-original");
   const panel = document.getElementById("tour-panel");
-  const shots = ["library", "editor", "highlights", "qa", "calendar"];
+  const shots = ["tape", "highlights", "mindmap", "qa", "calendar"];
 
   for (const shot of shots) {
     const preload = new Image();

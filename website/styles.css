@@ -6,9 +6,9 @@
   --white: #ffffff;
   --line: rgba(23, 32, 28, 0.09);
   --line-strong: rgba(23, 32, 28, 0.14);
-  --accent: #5064e8;
-  --accent-deep: #3f52cd;
-  --accent-soft: #eef0ff;
+  --accent: #007d9c;
+  --accent-deep: #006680;
+  --accent-soft: #e3f3f7;
   --green-soft: #edf5ef;
   --shadow-sm: 0 1px 2px rgba(20, 30, 25, 0.04), 0 8px 24px rgba(20, 30, 25, 0.04);
   --shadow-lg: 0 30px 80px rgba(31, 42, 65, 0.14), 0 4px 16px rgba(31, 42, 65, 0.06);
@@ -323,10 +323,10 @@ svg {
   position: absolute;
   top: -360px;
   left: 50%;
-  width: 1000px;
-  height: 720px;
+  width: 1080px;
+  height: 760px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(117, 137, 239, 0.17), rgba(172, 211, 184, 0.09) 46%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(0, 125, 156, 0.16), rgba(45, 175, 145, 0.09) 46%, transparent 70%);
   transform: translateX(-50%);
   pointer-events: none;
 }

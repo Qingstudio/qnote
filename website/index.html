@@ -161,19 +161,19 @@
                 class="hero-screenshot"
                 src="assets/hero-library.webp"
                 width="1600"
-                height="1009"
-                alt="QNote macOS 笔记目录界面，按文件夹展示笔记列表与新建笔记入口"
+                height="1000"
+                alt="QNote macOS 青蓝刊物风主界面：左侧目录树、中间三层高亮与记忆胶带长文、右侧实时高亮摘录面板"
                 fetchpriority="high"
               />
             </div>
             <figcaption class="sr-only">QNote macOS 桌面端真实产品界面</figcaption>
             <div class="floating-note floating-note-left" aria-hidden="true">
-              <span class="floating-icon"><svg><use href="#i-folder" /></svg></span>
-              <span><strong>本地目录存储</strong><small>.qn / .md 文件，支持 AES-256 加密</small></span>
+              <span class="floating-icon"><svg><use href="#i-highlight" /></svg></span>
+              <span><strong>三层高亮 &amp; 记忆胶带</strong><small>侧边实时摘录 · 一键成文复盘</small></span>
             </div>
             <div class="floating-note floating-note-right" aria-hidden="true">
               <span class="floating-check"><svg><use href="#i-check" /></svg></span>
-              <span><strong>输入 → 提炼 → 复盘</strong><small>大纲导图、高亮胶带与问答背诵闭环</small></span>
+              <span><strong>大纲 · 导图 · 问答闭环</strong><small>本地目录存储 · AES-256 加密</small></span>
             </div>
           </figure>
         </div>
@@ -339,23 +339,23 @@
           </div>
 
           <div class="tour-tabs" role="tablist" aria-label="产品界面场景">
-            <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-library" data-shot="library" data-title="笔记目录与工作区" data-description="按文件夹树状组织知识库，支持卡片/列表预览、置顶常用文档、快速检索与单篇加密锁定。">笔记目录</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-writing" data-shot="editor" data-title="块级写作与优雅排版" data-description="支持 25+ 块级组件、可调行宽与多套字体排版，兼顾长文写作沉浸感与大纲思维导图快速切换。" tabindex="-1">写作与排版</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="highlights" data-title="三层高亮与侧边复盘" data-description="阅读时随时添加高亮、下划线与记忆胶带，侧边复盘栏按章节汇聚摘录，点击即可定位回原文。" tabindex="-1">高亮与复盘</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="qa" data-title="问答整理与专注背诵" data-description="将重点提炼为问答卡片，在专注背诵视图中遮盖答案自我检测，告别只看不记的假性掌握。" tabindex="-1">问答背诵</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="calendar" data-title="任务聚合与每日日历" data-description="将散落在各篇笔记中的待办与日程聚合在每日中心，勾选状态自动写回原文档，支持 CalDAV 日历。" tabindex="-1">任务与日历</button>
+            <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-tape" data-shot="tape" data-title="记忆胶带遮盖自测" data-description="在正文语境中直接用三色记忆胶带遮盖关键概念，先思考回忆再轻点揭晓，让精读自带主动回忆机制。">记忆胶带遮盖</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="highlights" data-title="三层高亮与只读复盘视图" data-description="红、黄、绿三层重要度分层标记，一键进入只读复盘视图按等级筛选重点，并随时定位回原文语境。" tabindex="-1">三层高亮复盘</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mindmap" data-shot="mindmap" data-title="大纲笔记 ↔ 思维导图双向联动（静谧夜主题）" data-description="同一份大纲与思维导图完全同源，支持向右与左右发散布局；静谧夜暗黑主题下结构脉络依然清晰锐利。" tabindex="-1">大纲 ↔ 思维导图</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="qa" data-title="问答块整理与专注背诵" data-description="将核心考点整理为可折叠问答卡片，默认收起答案先做脑内提取，配合专注背诵模式逐条攻克。" tabindex="-1">问答专注背诵</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="calendar" data-title="Daily Hub 每日中心与全库任务聚合" data-description="暗黑主题下展示月历、各篇笔记自动汇总的当日任务（勾选即回写原文）、每日笔记与周期回顾。" tabindex="-1">每日中心与日历</button>
           </div>
 
-          <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-library">
+          <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-tape">
             <div class="tour-caption">
               <div>
-                <h3 id="tour-title">笔记目录与工作区</h3>
-                <p id="tour-description">按文件夹树状组织知识库，支持卡片/列表预览、置顶常用文档、快速检索与单篇加密锁定。</p>
+                <h3 id="tour-title">记忆胶带遮盖自测</h3>
+                <p id="tour-description">在正文语境中直接用三色记忆胶带遮盖关键概念，先思考回忆再轻点揭晓，让精读自带主动回忆机制。</p>
               </div>
-              <a id="tour-original" href="assets/library.webp" target="_blank" rel="noopener">查看原图 <svg><use href="#i-arrow" /></svg></a>
+              <a id="tour-original" href="assets/tape.webp" target="_blank" rel="noopener">查看原图 <svg><use href="#i-arrow" /></svg></a>
             </div>
             <div class="tour-image-frame">
-              <img id="tour-image" src="assets/library.webp" width="1600" height="1009" alt="QNote 笔记目录与工作区界面" loading="lazy" />
+              <img id="tour-image" src="assets/tape.webp" width="1600" height="1000" alt="QNote 记忆胶带遮盖自测界面" loading="lazy" />
             </div>
           </div>
         </div>
