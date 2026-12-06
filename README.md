@@ -1,105 +1,60 @@
+<p align="center"><img src="docs/images/mac-intro/05-split-panes.png" width="880" alt="QNote workspace: split panes, callout blocks, and outline-to-mindmap sync"></p>
+
 # QNote
 
-> **流畅 · 简约 · 克制 · 轻便** —— 本地优先的学习型笔记工作台：**写、读、问、背、回顾**，都收在同一个文件夹里。支持 **macOS（Apple Silicon / Intel）**、**Android** 与 **浏览器剪藏插件**。
+**English** · [简体中文](README.zh-CN.md)
+
+> **Fluid · Minimal · Restrained · Lightweight** — A local-first learning & writing workspace where **Write, Read, Ask, Recite, and Review** live in one folder. Built for **macOS (Apple Silicon / Intel)** and **Android**.
 >
-> 当前版本：**v0.1.9**（2026-12-06）· 更新日志：[CHANGELOG.md](CHANGELOG.md)
+> Latest release: **v0.1.9** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-所有笔记以结构化 `.qn`（或 `.md`）明文/加密文件保存在你自己的文件夹中，不绑定任何官方账号；通过 **WebDAV（内置坚果云防限流预设）/ S3 / CalDAV** 在电脑与手机之间安全互通。
+All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory account, no cloud lock-in. Sync securely between desktop and mobile via **WebDAV (with built-in Jianguoyun rate-limit protection)**, **S3**, or **CalDAV**.
 
 ---
 
-## QNote 适合谁
+## Plain files, never locked in
 
-- 你想把「记录 → 精读 → 提问 → 背诵 → 回顾」放在一个本地文件夹里，而不是在 Typora、Obsidian、Anki 之间来回搬。
-- 你愿意用 WebDAV / S3 / CalDAV 自己掌控同步，不接受强制账号与官方云。
-- 你主要在 macOS 上写作，在 Android 上轻量阅读与记录。
-- 你重视中文排版、纸感阅读和开箱即用，不想先配一堆插件。
+- **Local-First**: Your notes live directly in a local directory of your choice and work completely offline.
+- **No account required**: Nothing is relayed through an official server; you own your files and sync endpoints.
+- **Fast native runtime**: Built with **Rust + Tauri 2 + React + TipTap**—lightweight installer, instant launch, and snappy editing on large workspaces.
 
-## 如果你更在意…
+## Three pillars, done properly
 
-| 你更在意 | 更合适的选择 |
+| ✍️ Fluid Writing | 🧠 Deep Learning Loop | 📱 Cross-Platform |
+| --- | --- | --- |
+| Block-level TipTap editor with 11 built-in typography styles, 12 curated fonts, tables, KaTeX math, Mermaid diagrams, Markdown code-block preview, section folding, and one-click rule-based document polish. | Built-in **Newspaper Clipping** split mode, 3-level semantic highlights & underlines, **Outline ↔ Mind Map** two-way sync, and dedicated **Q&A Recitation** mode. | Native **macOS** (Apple Silicon & Intel) and **Android** apps sharing the same local-first storage and WebDAV/CalDAV sync. |
+
+## See it in action
+
+<p align="center"><img src="docs/images/mac-intro/14-outline-mindmap-right.png" width="880" alt="QNote Outline to Live Mind Map two-way sync"></p>
+
+**Outline ↔ Live Mind Map**: Any outline list switches to a canvas mind map in one click—node edits and fold states sync straight back to the document.
+
+<p align="center"><img src="docs/images/mac-intro/16-qa-recitation.png" width="880" alt="QNote Q&A Recitation Mode"></p>
+
+**Q&A Recitation**: Turn reading notes into active recall cards with side-by-side comparison, highlight-only masking, and keyboard-driven review.
+
+<p align="center"><img src="docs/images/mac-intro/18-suiji.png" width="880" alt="QNote Suiji fleeting notes timeline"></p>
+
+**Suiji (Fleeting Notes)**: Capture quick thoughts on a vertical timeline with `#tags`, inline tasks, and 8 shareable card/long-image themes.
+
+## Features
+
+| Category | Capabilities |
 | --- | --- |
-| 团队协作、评论、云端数据库 | Notion、飞书 |
-| 海量第三方插件与主题生态 | Obsidian |
-| 只想要极简的 Markdown 写作 | Typora |
-| 知识图谱、表格公式、PDF/Word 交付开箱即用 | 偏「知识管理广度」的工具 |
-| 写、读、问、背、回顾的本地学习闭环 | **QNote** |
+| **Writing** | WYSIWYG block editor; headings with section folding; tables with auto-fit columns; code blocks with syntax highlighting, Mermaid diagrams & live Markdown preview; KaTeX math; 5-color callouts; toggle & secret-encrypted blocks; tab groups, dual columns & step timelines |
+| **Typography** | 11 built-in reading/writing/technical/publishing styles + 12 curated fonts (incl. LXGW WenKai, Inter, Noto Serif, JetBrains Mono) + 5 app themes |
+| **Reading & Clipping** | Native 100%-width PDF reader with highlights & split-pane notes; isolated offline HTML preview; **Clip-to-Article** split workspace |
+| **Learning & Review** | Q&A blocks, Q&A dropbox, dedicated Recitation mode, Memory Tape masking, and 16-rule deterministic **One-Click Document Polish** |
+| **Tasks & Goals** | **Today** (weekday repeat habits + daily focus), **Goals** (numeric tracking, equal-stage splitting, 3-level annual/quarterly tree, unlockable rewards), **All** (`By Task` / `By Note` segmented progress cards) |
+| **Sync & Platforms** | macOS (`aarch64` / `x86_64` DMG) & Android (`arm64-v8a` APK); WebDAV, S3-compatible image hosting, CalDAV calendar sync; local file history & one-click Markdown export |
 
-## 核心亮点与特色
+## Downloads
 
-### 0. 开箱即用的学习闭环
+Pre-built installers for **macOS** and **Android** are published on **[GitHub Releases](https://github.com/Qingstudio/qnote/releases)**.
 
-- 首次启动没有笔记库？欢迎页点「先看看示例」，一键创建 5 篇示例笔记并自动打开；看完在顶部横幅点「删除示例库」即可整体移除，不混进你自己的笔记。
-### 1. 现代块级编辑器 · 11 套排版风格 & 12 套开源字体
-- **TipTap 块级写作**：支持标题、多级列表、待办清单（带日期与进度条）、表格自动列宽、代码块高亮、Callout 标注、折叠块、多栏布局、步骤条与 KaTeX 数学公式。
-- **11 套内置排版风格（分 4 组，支持收藏置顶）**：
-  - 阅读：**书卷（杂志衬线）**、**卡片（轻模块）**、**暖纸（护眼手账）**、**墨韵（宣纸留白）**
-  - 写作：**默认（手记质感）**、**紧凑（高密度）**
-  - 技术：**学术（CSS 自动章节编号 `1.` / `1.1`）**、**打字机（等宽手稿）**、**极简（无框清爽）**
-  - 发布：**公众号（长文排版）**、**蓝图（工程手册）**
-- **12 套按推荐度排序的精选字体**：现代黑体、**霞鹜文楷（LXGW WenKai）**、Inter 思源、思源宋体、IBM Plex、圆润手记、思源黑体、HarmonyOS、Literata、清雅仿宋、JetBrains Mono、iA Writer。
-- **自由调节**：正文行距（紧凑 / 标准 / 舒展 / 宽松）、页宽（窄 / 标准 / 宽）、5 套应用主题与自定义墨色实时同步。
+## Documentation & Feedback
 
-### 2. 「剪摘成文」模式（报纸剪摘体验）
-- 点击编辑器顶部 **「剪摘成文」**，左侧保留原文、右侧自动新建并打开一篇可随时自由编辑的 `.qn` 成文笔记。
-- 在左侧划选文字、点击悬浮把手的整块（标题/段落/表格/代码块）、图片甚至关联子文件，内容即刻采集到右侧；左侧同步留下温和的**报纸中划线标记**。
-
-### 3. PDF & 离线 HTML 原生阅读、批注与分栏
-- **PDF 100% 全宽 & 全屏阅读**：默认按页宽 100% 展开，支持一键进入全屏沉浸阅读（`Esc` 退出）。
-- **PDF 高亮 / 划线 & 剪摘成文**：支持记录高亮与划线摘录，一键送入右侧剪摘笔记；点击「右侧分栏」自动打开配套笔记（`《文件名》- 笔记.qn`），中间分隔线可自由拖拽调比例。
-- **离线 HTML 安全隔离预览**：内置目录锚点平滑跳转，不触发整页白屏；支持一键调用系统浏览器打开。
-
-### 4. 闪念（Suiji）· 问答背诵（Q&A）· 精炼分享图
-- **闪念时间轴**：随时记录灵感与「碎碎念」追加想法，支持 `#标签` 分级着色、待办勾选、图片与 8 套风格长图/卡片分享图导出（含手机端自动分页防超限）。
-- **问答笔记（Q&A）**：专用问答块与折叠背诵模式，支持双栏对照与错题/记忆胶布复习。
-
-### 5. 一键格式整理与高效工作流
-- **纯本地规则格式整理**：一键处理表格列宽自适应、中英文空格、中文标点全角化、零宽字符清理、标题层级修复、待办排序等；提供带红色谨慎提示的 **「删除块与块之间空行」**。
-- **20 条最近改动队列**：根目录旁配备最近改动文件快速入口，内存缓存 20 条最近修改，零磁盘扫描直达文件。
-- **双向搜索与目录视图**：支持全局全文检索、目录卡片预览、独立浮动笔记窗口与历史版本对比（Diff）。
-
-### 6. 本地优先 · 端到端加密 · 跨端云同步
-- **保险箱级加密**：支持 ChaCha20-Poly1305 + Argon2 端到端加密（`.qn` v2）。
-- **多端双向增量同步**：
-  - 支持 **WebDAV（坚果云预设）/ S3 / R2 / OSS / COS**，内置单文件索引（ETag `304` 秒级跳过）、三路语义合并与双向删除传播（Tombstones）。
-  - 统一智能防限流调度：自动控制坚果云请求频率与冷却排队，避免 HTTP 503 限流。
-  - **CalDAV 日程双向同步**：与任务库、日历热力图无缝联动。
-
-### 7. 浏览器剪藏插件（`browser-extension/`）
-- **本地端口 + Token 安全配对**：QNote 桌面端监听 `127.0.0.1:27123`（可在设置中开关、改端口与复制密钥），零云端中转。
-- **四大采集能力**：Readability 级整页正文抽取（自动修复懒加载并把图片本地化到 `assets/`）、划词选区剪藏、区域框选截图、一键存入「闪念」，支持离线队列暂存补传。
-
----
-
-## 技术栈
-
-- **桌面端 / 移动端外壳**：Tauri 2 + Rust（macOS `aarch64` / `x86_64` + Android SAF 原生插件）
-- **前端与编辑器**：React 19 + TypeScript + TipTap 3 + Vite 7 + Lucide Icons + KaTeX
-- **浏览器插件**：Chrome / Edge Manifest V3（零构建步骤，可直接加载 `browser-extension/`）
-
----
-
-## 本地开发与构建
-
-```bash
-# 安装依赖
-npm install
-
-# 启动桌面端 Beta 热更新窗口（Vite + Tauri）
-npm run beta
-
-# 运行全量单元测试 & 生产构建
-npm test && npm run build
-```
-
-### 加载浏览器剪藏插件
-1. 在 QNote 桌面端 **「偏好设置 → 云同步 → 浏览器剪藏插件」** 中开启接口并复制 **配对密钥（Token）**。
-2. 打开 Chrome / Edge 访问 `chrome://extensions`，开启 **开发者模式** → **加载已解压的扩展程序** → 选择本仓库下的 `browser-extension/` 目录。
-3. 首次安装会自动打开配对引导页，填入端口（默认 `27123`）和 Token 后「保存并测试连接」；连接到 QNote 后即可点击工具栏图标剪藏（默认快捷键 `⌘⇧Y` / `Ctrl+Shift+Y`）。
-
-## 已知限制
-
-- 不做账号、官方云与多人协作；跨端同步使用 WebDAV / S3 / CalDAV，需要自备存储。
-- 不做第三方插件市场；功能模块均为第一方，可在「功能模块」中关闭。
-- Android 公开安装包尚未发布；当前公开下载聚焦 macOS / Windows / Linux，手机端适合轻量阅读与记录。
-- macOS 安装包目前为 ad-hoc 签名，尚未完成 Apple 公证；首次打开可能被 Gatekeeper 拦截，需在「系统设置 → 隐私与安全性」中允许。
+- **[User Guide (简体中文)](docs/使用指南.md)** · **[Mac Product Tour (简体中文)](docs/Mac端产品介绍.md)**
+- **[Changelog](CHANGELOG.md)** · **[Roadmap](ROADMAP.md)** · **[Principles & Boundaries](docs/边界与原则.md)**
+- **[Contributing & Feedback](CONTRIBUTING.md)** · **[Third-Party Notices](THIRD-PARTY-NOTICES.md)**
