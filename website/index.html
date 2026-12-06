@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>QNote — 为深度阅读、结构化写作与主动复盘而生的本地笔记</title>
+    <meta
+      name="description"
+      content="QNote 是一款本地优先的全链路知识工作台，集 25+ 块级写作、大纲与思维导图双向联动、三层高亮与记忆胶带复盘、随记时间线、问答背诵与本地 AES-256 加密于一体。目前提供 macOS 桌面端下载，Android 版本即将到来，其他端内测中。"
+    />
+    <meta
+      name="keywords"
+      content="QNote,笔记软件,macOS笔记,Markdown,本地优先,知识管理,大纲笔记,思维导图,记忆胶带,高亮摘录,问答背诵,AES加密"
+    />
+    <link rel="canonical" href="https://qingstudio.github.io/qnote/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qingstudio.github.io/qnote/" />
+    <meta property="og:title" content="QNote — 为深度阅读、写作与主动复盘而生" />
+    <meta
+      property="og:description"
+      content="把 25+ 块级写作、大纲与思维导图联动、三层高亮与记忆胶带、随记时间线及问答背诵连接在同一本地知识库中。macOS 现已开放下载，Android 版本 Coming soon，其他端内测中。"
+    />
+    <meta property="og:image" content="https://qingstudio.github.io/qnote/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="750" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="QNote — 流畅、简约、克制、轻便" />
+    <meta name="twitter:description" content="本地优先的块级笔记、大纲导图联动、记忆胶带复盘、问答背诵与任务日历。" />
+    <meta name="twitter:image" content="assets/og-cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="m14.5 5.5 4 4M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" />
+      </symbol>
+      <symbol id="i-highlight" viewBox="0 0 24 24">
+        <path d="m9 11-5 5v3h5l5-5M11 9l4-4a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3l-4 4M4 21h16" />
+      </symbol>
+      <symbol id="i-quiz" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" />
+        <path d="M4 19a2 2 0 0 1 2-2h14M9 8h6M9 11h4" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+        <path d="M8 12h8M8 16h5" />
+      </symbol>
+      <symbol id="i-sync" viewBox="0 0 24 24">
+        <path d="M20 7h-5V2M4 17h5v5" />
+        <path d="M18.5 4.5A9 9 0 0 0 3.7 8M5.5 19.5A9 9 0 0 0 20.3 16" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.8 7.5 9.5 4.4-1.7 7.5-5 7.5-9.5V6L12 3Z" />
+        <path d="m8.8 12 2.1 2.1 4.4-4.4" />
+      </symbol>
+      <symbol id="i-mindmap" viewBox="0 0 24 24">
+        <rect x="3" y="9" width="6" height="6" rx="1.5" />
+        <rect x="15" y="4" width="6" height="5" rx="1.5" />
+        <rect x="15" y="15" width="6" height="5" rx="1.5" />
+        <path d="M9 12h3m0-5.5h3m-3 11h3M12 6.5v11" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M9 19c-4.3 1.4-4.3-2.2-6-2.7m12 5.2v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3.3 5.4 3.6 5.4 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4.5 4.5L19 7" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m7 10 5 5 5-5" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="#top" aria-label="QNote 首页">
+          <img src="assets/qnote-mark.svg" width="36" height="36" alt="" />
+          <span>QNote</span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#story">产品理念</a>
+          <a href="#scenarios">使用场景</a>
+          <a href="#features">核心能力</a>
+          <a href="#tour">界面预览</a>
+          <a href="#get-started">快速上手</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <div class="nav-actions">
+          <a
+            class="icon-link github-link"
+            href="https://github.com/Qingstudio/qnote"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="访问 QNote GitHub 仓库"
+          >
+            <svg><use href="#i-github" /></svg>
+          </a>
+          <a class="button button-small button-dark" href="#download">
+            <svg><use href="#i-download" /></svg>
+            下载 macOS 版
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div class="eyebrow hero-eyebrow">
+            <span class="status-dot"></span>
+            v0.1.9 正式发布 · macOS 现已开放 · Android Coming soon
+          </div>
+          <h1>从记录到真正掌握，<br /><span>一处安静的本地知识工作台。</span></h1>
+          <p class="hero-lead">
+            QNote 把 25+ 块级写作、大纲与思维导图联动、三层高亮与记忆胶带复盘、随记时间线和问答背诵融进同一个本地文件夹。<br class="desktop-break" />
+            轻量、克制、流畅，无需注册官方账号，所有内容由你本地掌控，随时可加密、可同步、可导出。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download">
+              下载 macOS 桌面版
+              <svg><use href="#i-arrow" /></svg>
+            </a>
+            <a class="button button-ghost" href="#tour">浏览真实界面</a>
+          </div>
+          <ul class="hero-meta" aria-label="支持平台与特性">
+            <li>macOS 桌面端（Apple Silicon / Intel）</li>
+            <li>Android 近期到来 · Coming soon</li>
+            <li>其他端内测中</li>
+            <li><span class="meta-dot"></span>本地文件 · 无需注册</li>
+          </ul>
+
+          <figure class="hero-visual">
+            <div class="window-frame">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title">QNote</span>
+                <span class="window-bar-space"></span>
+              </div>
+              <img
+                class="hero-screenshot"
+                src="assets/hero-library.webp"
+                width="1600"
+                height="1009"
+                alt="QNote macOS 笔记目录界面，按文件夹展示笔记列表与新建笔记入口"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="sr-only">QNote macOS 桌面端真实产品界面</figcaption>
+            <div class="floating-note floating-note-left" aria-hidden="true">
+              <span class="floating-icon"><svg><use href="#i-folder" /></svg></span>
+              <span><strong>本地目录存储</strong><small>.qn / .md 文件，支持 AES-256 加密</small></span>
+            </div>
+            <div class="floating-note floating-note-right" aria-hidden="true">
+              <span class="floating-check"><svg><use href="#i-check" /></svg></span>
+              <span><strong>输入 → 提炼 → 复盘</strong><small>大纲导图、高亮胶带与问答背诵闭环</small></span>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="principle-strip" aria-label="产品原则">
+        <div class="container principle-grid">
+          <div class="principle-item">
+            <svg><use href="#i-shield" /></svg>
+            <div><strong>本地优先与加密</strong><span>.qn / .md 本地存储，AES-256-GCM 保护隐私</span></div>
+          </div>
+          <div class="principle-item">
+            <svg><use href="#i-check" /></svg>
+            <div><strong>完整学习闭环</strong><span>写作、导图、高亮、记忆胶带与问答一体</span></div>
+          </div>
+          <div class="principle-item">
+            <svg><use href="#i-download" /></svg>
+            <div><strong>原生轻快架构</strong><span>macOS 原生打包约 4.7 MB，低内存秒级启动</span></div>
+          </div>
+          <div class="principle-item">
+            <svg><use href="#i-edit" /></svg>
+            <div><strong>零账号不锁定</strong><span>无需登录，支持一键整库导出标准 Markdown</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section story" id="story">
+        <div class="container story-grid">
+          <div class="story-heading">
+            <span class="section-kicker">为什么做 QNote</span>
+            <h2>写下来只是开始，<br />理解、记住并行动才是目的。</h2>
+          </div>
+          <div class="story-body">
+            <p class="story-lead">很多笔记软件只回答了前半句：“怎样把文字存进数据库”。写完之后呢？资料越积越多，摘录找不到上下文，背诵得切去卡片软件，待办散落在各处从未被看见。</p>
+            <p>QNote 试图把整条知识工作流收拢到一个安静的桌面空间里：你可以用块级富文本和双栏视图沉浸写作，一键切换大纲与思维导图梳理结构；阅读时用三层高亮、彩色下划线与记忆胶带标出重点，再直接沉淀为精华笔记或问答卡片，结合随记时间线与全库任务日历，让每一次思考都有下文。</p>
+            <blockquote>
+              <p>好工具应该像一张安静的书桌，<br />摊开是灵感与资料，合上是一套可随时复盘的知识系统。</p>
+            </blockquote>
+            <div class="story-beliefs">
+              <div><strong>文档与导图同源</strong><span>写文章、理大纲、看导图不必在三款应用间复制粘贴，同一份内容自由切换视图。</span></div>
+              <div><strong>阅读即主动回忆</strong><span>高亮、下划线与记忆胶带不是装饰，而是可以直接遮盖自测、一键归档的复习工具。</span></div>
+              <div><strong>数据主权归你</strong><span>所有笔记、附件与历史版本都在你的磁盘里，可选 WebDAV / S3 同步，随时无损迁移。</span></div>
+              <div><strong>克制而不简陋</strong><span>保持轻便的原生体积与静谧质感，同时把分屏对照、置顶小窗、全库任务做扎实。</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section scenarios" id="scenarios">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-kicker">适合怎样的你</span>
+            <h2>为三种真实的高频知识场景打磨</h2>
+            <p>无论是啃下一本专业书、准备一场高强度考试，还是把日常零散灵感长成作品，QNote 都有顺手的工具链。</p>
+          </div>
+          <div class="scenario-grid">
+            <article class="scenario-card">
+              <span class="scenario-index">01 / 深度阅读与考证备考</span>
+              <h3>读得进去，更背得下来</h3>
+              <p>用左右分屏对照原文与笔记，用三层高亮、下划线和记忆胶带挖空关键考点，再一键汇总为问答背诵清单。</p>
+              <ul>
+                <li>三层语义高亮与彩色下划线</li>
+                <li>记忆胶带遮盖自测 &amp; 仅看重点模式</li>
+                <li>内联问答块、收件箱与专注背诵模式</li>
+              </ul>
+            </article>
+            <article class="scenario-card scenario-featured">
+              <span class="scenario-index">02 / 结构化写作与知识建构</span>
+              <h3>从零散素材，到完整体系</h3>
+              <p>25+ 块级组件应对表格、公式、流程图与多栏排版；写作卡壳时切到思维导图理顺骨架，随时拉出置顶参考小窗。</p>
+              <ul>
+                <li>大纲笔记 ↔ 思维导图双向实时同步</li>
+                <li>双栏书本阅读 &amp; 独立置顶浮窗（PiP）</li>
+                <li>KaTeX 公式、Mermaid 图表与自动列宽表格</li>
+              </ul>
+            </article>
+            <article class="scenario-card">
+              <span class="scenario-index">03 / 闪念捕捉与日常行动</span>
+              <h3>接住灵感，也推动每天的事</h3>
+              <p>像发动态一样随手记下碎片想法，支持串线追问、反问启发与时间胶囊；全库待办自动汇总到日历与每日笔记。</p>
+              <ul>
+                <li>随记时间线、串线追问与分享长图导出</li>
+                <li>全库任务聚合，勾选即回写原笔记</li>
+                <li>每日中心（Daily Hub）与 CalDAV 日历联动</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features" id="features">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-kicker">核心能力矩阵</span>
+            <h2>全链路设计，让知识真正流转起来</h2>
+            <p>不靠堆砌浮夸插件，每个模块都为“写得顺、理得清、记得住、用得上”而协同工作。</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-wide">
+              <div class="feature-copy">
+                <span class="feature-icon icon-violet"><svg><use href="#i-edit" /></svg></span>
+                <h3>25+ 块级排版与多视图对照</h3>
+                <p>内置表格自动列宽、提示框、折叠块、加密隐藏块、步骤条、多栏布局、标签页、子页面卡片、KaTeX 公式与 Mermaid 图表。支持左右分屏对照、双栏书本模式、独立置顶浮窗（PiP）与阅读锁定，长文写作和资料比对从容不迫。</p>
+              </div>
+              <div class="feature-tags">
+                <span>25+ 内容块</span>
+                <span>左右分屏 / 双栏阅读</span>
+                <span>置顶浮窗 PiP</span>
+                <span>KaTeX &amp; Mermaid</span>
+                <span>PDF / HTML 预览</span>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon icon-amber"><svg><use href="#i-mindmap" /></svg></span>
+              <h3>大纲笔记 ↔ 思维导图联动</h3>
+              <p>在幕布式层级大纲与思维导图之间一键双向切换，支持向右发散与左右对称布局。导图节点与正文完全同源，理清逻辑后立刻回到长文继续写。</p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon icon-blue"><svg><use href="#i-highlight" /></svg></span>
+              <h3>三层高亮、下划线与记忆胶带</h3>
+              <p>用三层语义高亮与彩色下划线分层标注，配合「记忆胶带」实现遮盖、挖空与半透明提示；支持侧边复盘栏、「仅看重点」沉浸复习与一键沉淀为精华笔记。</p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon icon-rose"><svg><use href="#i-quiz" /></svg></span>
+              <h3>问答块、收件箱与专注背诵</h3>
+              <p>把知识点直接写成内联问答块，或通过问答收件箱批量导入题库。进入专注背诵与自测模式后，隐藏答案逐条回忆，高效巩固长时记忆。</p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon icon-green"><svg><use href="#i-spark" /></svg></span>
+              <h3>随记时间线、全库任务与日历</h3>
+              <p>按日归档闪念流，支持串线追问、反问提示、时间胶囊与回顾队列，还能将金句导出为精美分享图；全库待办自动聚合到每日中心与 CalDAV 日历，勾选即双向回写。</p>
+            </article>
+
+            <article class="feature-card feature-wide feature-local">
+              <div class="feature-copy">
+                <span class="feature-icon icon-slate"><svg><use href="#i-shield" /></svg></span>
+                <h3>本地优先、AES-256 加密与历史回溯</h3>
+                <p>所有内容以本地 .qn 与标准 .md 文件保存在你选定的目录中。支持单篇、文件夹乃至整库 AES-256-GCM 加密，内置本地关键帧历史对比、草稿恢复与冲突合并，随时一键导出整库 Markdown 并保留全部附件。</p>
+              </div>
+              <div class="file-flow" aria-label="本地文件与可选同步方式">
+                <span class="file-pill">.qn</span>
+                <span class="flow-line"></span>
+                <span class="folder-pill"><svg><use href="#i-folder" /></svg>你的本地知识库</span>
+                <span class="flow-line"></span>
+                <span class="file-pill">.md</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tour" id="tour">
+        <div class="container">
+          <div class="section-heading section-heading-left">
+            <span class="section-kicker">真实界面预览</span>
+            <h2>克制有序的桌面工作空间</h2>
+            <p>去掉冗余视觉噪音，把画布留给文字、结构与思考本身。点击下方标签切换查看 QNote 的主要工作视图。</p>
+          </div>
+
+          <div class="tour-tabs" role="tablist" aria-label="产品界面场景">
+            <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-library" data-shot="library" data-title="笔记目录与工作区" data-description="按文件夹树状组织知识库，支持卡片/列表预览、置顶常用文档、快速检索与单篇加密锁定。">笔记目录</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-writing" data-shot="editor" data-title="块级写作与优雅排版" data-description="支持 25+ 块级组件、可调行宽与多套字体排版，兼顾长文写作沉浸感与大纲思维导图快速切换。" tabindex="-1">写作与排版</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="highlights" data-title="三层高亮与侧边复盘" data-description="阅读时随时添加高亮、下划线与记忆胶带，侧边复盘栏按章节汇聚摘录，点击即可定位回原文。" tabindex="-1">高亮与复盘</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="qa" data-title="问答整理与专注背诵" data-description="将重点提炼为问答卡片，在专注背诵视图中遮盖答案自我检测，告别只看不记的假性掌握。" tabindex="-1">问答背诵</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="calendar" data-title="任务聚合与每日日历" data-description="将散落在各篇笔记中的待办与日程聚合在每日中心，勾选状态自动写回原文档，支持 CalDAV 日历。" tabindex="-1">任务与日历</button>
+          </div>
+
+          <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-library">
+            <div class="tour-caption">
+              <div>
+                <h3 id="tour-title">笔记目录与工作区</h3>
+                <p id="tour-description">按文件夹树状组织知识库，支持卡片/列表预览、置顶常用文档、快速检索与单篇加密锁定。</p>
+              </div>
+              <a id="tour-original" href="assets/library.webp" target="_blank" rel="noopener">查看原图 <svg><use href="#i-arrow" /></svg></a>
+            </div>
+            <div class="tour-image-frame">
+              <img id="tour-image" src="assets/library.webp" width="1600" height="1009" alt="QNote 笔记目录与工作区界面" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow" id="get-started">
+        <div class="container">
+          <div class="workflow-shell">
+            <div class="workflow-intro">
+              <span class="section-kicker">快速上手</span>
+              <h2>三分钟，建立你的本地知识库</h2>
+              <p>不需要复杂的服务器部署或云端注册流程，下载打开即可开始写作与复盘，其余高级能力随用随开。</p>
+              <a class="workflow-link" href="#download">前往下载 macOS 版 <svg><use href="#i-arrow" /></svg></a>
+            </div>
+            <ol class="workflow-steps">
+              <li>
+                <span class="step-number">01</span>
+                <div><h3>指定本地知识库目录</h3><p>打开 QNote 后任选一个本地文件夹作为存储位置，已有 Markdown 文档与图片目录可直接导入或拖入。</p></div>
+              </li>
+              <li>
+                <span class="step-number">02</span>
+                <div><h3>写作、大纲与导图自由切换</h3><p>输入 `/` 即可呼出 25+ 内容块菜单；随时切换为大纲或思维导图整理结构，或开启左右分屏边看资料边写。</p></div>
+              </li>
+              <li>
+                <span class="step-number">03</span>
+                <div><h3>高亮、胶带与问答复盘</h3><p>阅读时顺手划出重点或贴上记忆胶带，重要概念转成问答块；碎片灵感交给随记时间线，待办自动汇入日历。</p></div>
+              </li>
+            </ol>
+          </div>
+          <p class="onboarding-note">需要跨设备同步时，可在设置中接入你自己的 WebDAV（如坚果云、Nextcloud）或 S3 兼容存储，全程无需经过官方服务器。</p>
+        </div>
+      </section>
+
+      <section class="section local-section" id="local-first">
+        <div class="container local-grid">
+          <div class="local-copy">
+            <span class="section-kicker">Local-first</span>
+            <h2>你的笔记，<br />永远只属于你的设备。</h2>
+            <p>无论是否连接网络，QNote 都能完整读写与检索全部内容。即使未来不再使用 QNote，你也可以一键将整座知识库无损导出为通用 Markdown 与附件目录。</p>
+            <ul class="check-list">
+              <li><svg><use href="#i-check" /></svg>结构化 .qn 与明文 .md 双格式支持，附件独立归档</li>
+              <li><svg><use href="#i-check" /></svg>支持单篇笔记、文件夹与整库级别的 AES-256-GCM 本地加密</li>
+              <li><svg><use href="#i-check" /></svg>内置本地关键帧历史版本对比（Diff）、草稿自动恢复与冲突合并</li>
+              <li><svg><use href="#i-check" /></svg>可选配置 WebDAV、S3 兼容对象存储与 CalDAV 日历同步</li>
+              <li><svg><use href="#i-check" /></svg>一键全库静态整理与标准 Markdown 批量导出，拒绝格式锁定</li>
+            </ul>
+          </div>
+          <div class="local-diagram" aria-label="本地优先与可选云同步示意">
+            <div class="diagram-card diagram-local">
+              <span class="diagram-icon"><svg><use href="#i-folder" /></svg></span>
+              <span class="diagram-label">你的设备 · 自主掌控</span>
+              <strong>本地知识库目录</strong>
+              <div class="diagram-files">
+                <span>产品架构思考.qn</span>
+                <span>深度阅读摘录.md</span>
+                <span>核心考点问答.qn（AES-256）</span>
+              </div>
+            </div>
+            <div class="diagram-connector" aria-hidden="true">
+              <span></span>
+              <svg><use href="#i-sync" /></svg>
+              <span></span>
+            </div>
+            <div class="diagram-card diagram-cloud">
+              <span class="diagram-label">按需启用</span>
+              <strong>你自己的同步服务</strong>
+              <div class="cloud-services"><span>WebDAV</span><span>S3 存储</span><span>CalDAV</span></div>
+            </div>
+            <p>断网可用 · 零强制账号 · 同步只是可选项</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section download-section" id="download">
+        <div class="container">
+          <div class="download-heading">
+            <span class="section-kicker">开始使用</span>
+            <h2>下载 QNote</h2>
+            <p>当前公开版本 <strong>v0.1.9</strong> · 现已开放 macOS 桌面端下载</p>
+            <div class="release-links">
+              <a href="https://github.com/Qingstudio/qnote/releases/tag/v0.1.9" target="_blank" rel="noopener noreferrer">查看发行说明 <svg><use href="#i-arrow" /></svg></a>
+              <a href="https://github.com/Qingstudio/qnote/issues" target="_blank" rel="noopener noreferrer">问题与反馈 <svg><use href="#i-arrow" /></svg></a>
+            </div>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card is-recommended" data-platform="mac">
+              <div class="platform-top">
+                <span class="platform-badge">macOS 桌面端 · 现已发布</span>
+                <span class="platform-note">v0.1.9 · DMG 安装包</span>
+              </div>
+              <h3>Mac 版正式下载</h3>
+              <p>原生 Tauri + Rust 构建，安装包仅约 4.7 MB。请根据你的 Mac 处理器架构选择对应的 DMG 镜像。</p>
+              <div class="download-actions">
+                <a
+                  class="button button-primary button-block"
+                  href="https://github.com/Qingstudio/qnote/releases/download/v0.1.9/QNote_0.1.9_aarch64.dmg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg><use href="#i-download" /></svg>Apple Silicon 下载（M1 / M2 / M3 / M4）
+                </a>
+                <a
+                  class="button button-ghost button-block"
+                  href="https://github.com/Qingstudio/qnote/releases/download/v0.1.9/QNote_0.1.9_x64.dmg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg><use href="#i-download" /></svg>Intel 芯片下载（x86_64）
+                </a>
+              </div>
+              <a class="text-download" href="https://github.com/Qingstudio/qnote/releases/tag/v0.1.9" target="_blank" rel="noopener noreferrer">查看 v0.1.9 完整发行说明 <svg><use href="#i-arrow" /></svg></a>
+            </article>
+
+            <article class="download-card download-card-upcoming" aria-label="其他平台开发与内测进度">
+              <div class="platform-top">
+                <span class="platform-badge">多端规划</span>
+                <span class="platform-note">持续推进中</span>
+              </div>
+              <h3>其他平台进展</h3>
+              <p>为保证本地存储可靠性与交互一致性，目前优先开放 macOS 正式版下载；移动端与其他桌面端正在密集打磨中。</p>
+              <div class="upcoming-list">
+                <div class="upcoming-item">
+                  <div class="upcoming-head">
+                    <strong>Android 移动端</strong>
+                    <span class="status-pill status-pill-soon">Coming soon</span>
+                  </div>
+                  <p>安卓版本近期将会到来，Coming soon！支持本地目录 / SAF 读写、随记速记、高亮复盘与 WebDAV 同步。</p>
+                </div>
+                <div class="upcoming-item">
+                  <div class="upcoming-head">
+                    <strong>Windows / Linux 等其他端</strong>
+                    <span class="status-pill status-pill-beta">内测中</span>
+                  </div>
+                  <p>其他端目前正在内测中，待核心功能与兼容稳定性验证完成后将陆续开放公开下载。</p>
+                </div>
+              </div>
+              <a class="text-download" href="https://github.com/Qingstudio/qnote/releases" target="_blank" rel="noopener noreferrer">关注 GitHub 发布动态 <svg><use href="#i-arrow" /></svg></a>
+            </article>
+          </div>
+
+          <div class="android-note">
+            <span class="android-dot" aria-hidden="true"></span>
+            <p><strong>全平台同步预告：</strong>当前仅开放 macOS 客户端公开下载；<strong>Android 版本近期将会到来（Coming soon）</strong>，<strong>其他端正在内测中</strong>。</p>
+          </div>
+          <p class="version-note">QNote v0.1.9 为 macOS 现阶段正式发行版，安装包约 4.7 MB。升级前建议先为重要本地笔记库保留独立备份，并阅读对应版本的发行说明。</p>
+
+          <details class="install-help">
+            <summary>macOS 安装与使用提示<svg><use href="#i-chevron" /></svg></summary>
+            <div class="install-help-grid">
+              <p><strong>区分芯片型号</strong>点击屏幕左上角「苹果菜单 → 关于本机」：显示 Apple M1/M2/M3/M4 请选 Apple Silicon 版，显示 Intel 处理器请选 Intel 版。</p>
+              <p><strong>首次打开安全提示</strong>若 macOS 提示“无法验证开发者”，请确认安装包来自本页 GitHub Releases 链接，再前往「系统设置 → 隐私与安全性」点击允许打开。</p>
+              <p><strong>笔记目录与备份</strong>打开后可自由指定本地文件夹作为笔记库。若同时开启 WebDAV / S3 同步，仍建议定期对本地目录做独立冷备份。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container faq-grid">
+          <div class="faq-intro">
+            <span class="section-kicker">常见问题</span>
+            <h2>开始之前，<br />你可能想知道</h2>
+            <p>还有其他疑问，欢迎查阅项目文档、更新记录，或直接提交 Issue 交流。</p>
+            <div class="faq-help-links">
+              <a class="text-link" href="https://github.com/Qingstudio/qnote/blob/main/docs/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md" target="_blank" rel="noopener noreferrer">阅读使用指南 <svg><use href="#i-arrow" /></svg></a>
+              <a class="text-link" href="https://github.com/Qingstudio/qnote/issues" target="_blank" rel="noopener noreferrer">提交问题反馈 <svg><use href="#i-arrow" /></svg></a>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>我的笔记保存在哪里？安全吗？<svg><use href="#i-chevron" /></svg></summary>
+              <p>所有笔记都保存在你自己选定的本地文件夹中，以结构化 .qn 或标准 .md 文件形式存在，图片与附件也在本地目录内。QNote 不要求注册官方账号，也不会静默上传你的数据；针对隐私内容，还支持单篇、文件夹或整库级别的 AES-256-GCM 加密。</p>
+            </details>
+            <details>
+              <summary>目前支持哪些平台？Android 和 Windows 什么时候能用？<svg><use href="#i-chevron" /></svg></summary>
+              <p>当前公开下载仅提供 macOS 桌面端（同时支持 Apple Silicon 与 Intel 芯片）。Android 版本近期将会到来（Coming soon），Windows、Linux 等其他端目前处于内测中，待核心体验稳定后会第一时间在 GitHub Releases 公布。</p>
+            </details>
+            <details>
+              <summary>不登录账号，如何跨设备同步？<svg><use href="#i-chevron" /></svg></summary>
+              <p>你可以在客户端设置中接入自己的 WebDAV（如坚果云、Nextcloud 等）或 S3 兼容对象存储，日程还可配置 CalDAV 同步。数据直接在你的设备与自选存储间流转，不经过 QNote 任何中转服务器。</p>
+            </details>
+            <details>
+              <summary>与传统 Markdown 笔记或双链软件有什么不同？<svg><use href="#i-chevron" /></svg></summary>
+              <p>QNote 不只提供基础编辑，而是打通了“25+ 块级排版 + 大纲/思维导图双向同步 + 三层高亮/记忆胶带复习 + 问答背诵 + 随记时间线 + 全库任务日历”的完整学习与创作闭环，减少在多款工具间来回切换的割裂感。</p>
+            </details>
+            <details>
+              <summary>笔记能无损迁移或导出到其他工具吗？<svg><use href="#i-chevron" /></svg></summary>
+              <p>完全可以。QNote 支持标准 Markdown 导入与一键整库导出，并自动保留图片与附件目录结构。.qn 格式用于承载思维导图、记忆胶带与块级元数据，而标准 .md 格式确保你的内容永远不会被单一软件锁定。</p>
+            </details>
+            <details id="backup">
+              <summary>配置了同步，还需要单独备份吗？<svg><use href="#i-chevron" /></svg></summary>
+              <p>建议保留。同步的目标是多端保持一致，误删或冲突也可能随同步传播。QNote 内置了本地关键帧历史回溯与冲突合并提示，同时也建议你定期将本地笔记库文件夹备份到移动硬盘或 Time Machine。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="container final-cta-inner">
+          <img src="assets/qnote-mark.svg" width="56" height="56" alt="" loading="lazy" />
+          <h2>把思考留给自己，把知识真正记住。</h2>
+          <p>下载 QNote macOS 版，从今天的第一篇笔记开始。</p>
+          <a class="button button-light" href="#download">下载 macOS 版 <svg><use href="#i-arrow" /></svg></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/qnote-mark.svg" width="32" height="32" alt="" />
+            <span>QNote</span>
+          </a>
+          <p>流畅 · 简约 · 克制 · 轻便</p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">核心能力</a>
+          <a href="#download">下载</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Qingstudio/qnote/releases" target="_blank" rel="noopener noreferrer">更新记录</a>
+        </div>
+        <p class="footer-note">本站截图来自 QNote macOS 客户端，实际界面可能随版本迭代优化。<br />© 2026 QNote. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "QNote",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "macOS",
+        "softwareVersion": "0.1.9",
+        "description": "本地优先的全链路知识工作台，集 25+ 块级写作、大纲与思维导图双向联动、三层高亮与记忆胶带复盘、随记时间线、问答背诵与 AES-256 本地加密于一体。",
+        "downloadUrl": "https://github.com/Qingstudio/qnote/releases/tag/v0.1.9"
+      }
+    </script>
+  </body>
+</html>
