@@ -6,7 +6,7 @@
 
 > **Fluid · Minimal · Restrained · Lightweight** — A local-first learning & writing workspace where **Write, Read, Ask, Recite, and Review** live in one folder. Built for **macOS (Apple Silicon / Intel)** and **Android**.
 >
-> Latest release: **v0.1.9** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+> Latest release: **v0.1.10** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory account, no cloud lock-in. Sync securely between desktop and mobile via **WebDAV (with built-in Jianguoyun rate-limit protection)**, **S3**, or **CalDAV**.
 
