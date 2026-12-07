@@ -152,21 +152,20 @@
 
           <figure class="hero-visual">
             <div class="window-frame">
-              <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                <span class="window-title">QNote</span>
-                <span class="window-bar-space"></span>
-              </div>
               <img
                 class="hero-screenshot"
                 src="assets/hero-library.webp"
-                width="1600"
-                height="1000"
-                alt="QNote macOS 青蓝刊物风主界面：左侧目录树、中间三层高亮与记忆胶带长文、右侧实时高亮摘录面板"
+                width="1024"
+                height="576"
+                alt="QNote macOS 桌面端主界面：左侧文件树与书缝书签，右侧当前层级目录与大纲速览视图"
                 fetchpriority="high"
               />
             </div>
             <figcaption class="sr-only">QNote macOS 桌面端真实产品界面</figcaption>
+            <div class="floating-note floating-note-top-left" aria-hidden="true">
+              <span class="floating-icon floating-icon-violet"><svg><use href="#i-spark" /></svg></span>
+              <span><strong>闪念随记 &amp; 时间线</strong><small>零散灵感随手记 · 串线追问</small></span>
+            </div>
             <div class="floating-note floating-note-left" aria-hidden="true">
               <span class="floating-icon"><svg><use href="#i-highlight" /></svg></span>
               <span><strong>三层高亮 &amp; 记忆胶带</strong><small>侧边实时摘录 · 一键成文复盘</small></span>
@@ -174,6 +173,14 @@
             <div class="floating-note floating-note-right" aria-hidden="true">
               <span class="floating-check"><svg><use href="#i-check" /></svg></span>
               <span><strong>大纲 · 导图 · 问答闭环</strong><small>本地目录存储 · AES-256 加密</small></span>
+            </div>
+            <div class="floating-note floating-note-mid-right" aria-hidden="true">
+              <span class="floating-icon floating-icon-amber"><svg><use href="#i-sync" /></svg></span>
+              <span><strong>WebDAV &amp; CalDAV 同步</strong><small>自有网盘互通 · 零账号不锁定</small></span>
+            </div>
+            <div class="floating-note floating-note-bottom-right" aria-hidden="true">
+              <span class="floating-icon floating-icon-teal"><svg><use href="#i-shield" /></svg></span>
+              <span><strong>6.5 MB · 0.6s 冷启动</strong><small>Rust + Tauri 2 原生轻快内核</small></span>
             </div>
           </figure>
         </div>
@@ -467,7 +474,6 @@
                   <svg><use href="#i-download" /></svg>Intel 芯片下载（x86_64）
                 </a>
               </div>
-              <a class="text-download" href="https://github.com/Qingstudio/qnote/releases/tag/v0.1.10" target="_blank" rel="noopener noreferrer">查看 v0.1.10 完整发行说明 <svg><use href="#i-arrow" /></svg></a>
             </article>
 
             <article class="download-card download-card-upcoming" aria-label="其他平台开发与内测进度">

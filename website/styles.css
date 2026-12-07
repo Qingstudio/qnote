@@ -481,6 +481,7 @@ svg {
 }
 
 .hero-screenshot {
+  display: block;
   width: 100%;
   height: auto;
 }
@@ -517,14 +518,30 @@ svg {
   font-size: 10px;
 }
 
+.floating-note-top-left {
+  top: 86px;
+  left: -44px;
+}
+
 .floating-note-left {
   bottom: 54px;
   left: -42px;
 }
 
 .floating-note-right {
-  top: 76px;
-  right: -40px;
+  top: 62px;
+  right: -42px;
+}
+
+.floating-note-mid-right {
+  top: 50%;
+  right: -52px;
+  transform: translateY(-50%);
+}
+
+.floating-note-bottom-right {
+  bottom: 42px;
+  right: -36px;
 }
 
 .floating-icon,
@@ -537,6 +554,21 @@ svg {
   border-radius: 10px;
   color: #596bd0;
   background: #eef0fb;
+}
+
+.floating-icon-violet {
+  color: #7c3aed;
+  background: #f3effe;
+}
+
+.floating-icon-amber {
+  color: #c26a19;
+  background: #fdf3e7;
+}
+
+.floating-icon-teal {
+  color: #0e7c6b;
+  background: #e9f6f3;
 }
 
 .floating-icon svg,
@@ -1882,12 +1914,18 @@ svg {
 }
 
 @media (max-width: 1100px) {
+  .floating-note-top-left,
   .floating-note-left {
     left: 12px;
   }
 
-  .floating-note-right {
+  .floating-note-right,
+  .floating-note-bottom-right {
     right: 12px;
+  }
+
+  .floating-note-mid-right {
+    display: none;
   }
 
   .principle-item {
