@@ -7,7 +7,7 @@
     <title>QNote — 为深度阅读、结构化写作与主动复盘而生的本地笔记</title>
     <meta
       name="description"
-      content="QNote 是一款本地优先的全链路知识工作台，集 25+ 块级写作、大纲与思维导图双向联动、三层高亮与记忆胶带复盘、问答背诵、专注计时与本地 AES-256 加密于一体。目前提供 macOS 桌面端下载，Android 版本即将到来，其他端内测中。"
+      content="QNote 是一款本地优先的全链路知识工作台，集 25+ 块级写作、大纲与思维导图双向联动、三层高亮与记忆胶带复盘、问答背诵、专注计时与本地 AES-256 加密于一体。目前提供 macOS 桌面端与 Android 移动端下载，其他端内测中。"
     />
     <meta
       name="keywords"
@@ -19,7 +19,7 @@
     <meta property="og:title" content="QNote — 为深度阅读、写作与主动复盘而生" />
     <meta
       property="og:description"
-      content="把 25+ 块级写作、大纲与思维导图联动、三层高亮与记忆胶带、问答背诵与专注计时连接在同一本地知识库中。macOS 现已开放下载，Android 版本 Coming soon，其他端内测中。"
+      content="把 25+ 块级写作、大纲与思维导图联动、三层高亮与记忆胶带、问答背诵与专注计时连接在同一本地知识库中。macOS 与 Android 均已开放下载，其他端内测中。"
     />
     <meta property="og:image" content="https://qingstudio.github.io/qnote/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -118,7 +118,7 @@
           </a>
           <a class="button button-small button-dark" href="#download">
             <svg><use href="#i-download" /></svg>
-            下载 macOS 版
+            下载客户端
           </a>
         </div>
       </div>
@@ -130,23 +130,23 @@
         <div class="container hero-content">
           <div class="eyebrow hero-eyebrow">
             <span class="status-dot"></span>
-            <span data-qv>v0.1.13</span> · macOS 现已开放 · Android Coming soon
+            <span data-qv>v0.1.13</span> · macOS 与 Android 均已开放
           </div>
           <h1>从记录到真正掌握，<br /><span>一处安静的本地知识工作台。</span></h1>
           <p class="hero-lead">
-            QNote 把 25+ 块级写作、大纲与思维导图联动、三层高亮与记忆胶带复盘、随记时间线、问答背诵与专注计时融进同一个本地文件夹。<br class="desktop-break" />
-            轻量、克制、流畅，无需注册官方账号，所有内容由你本地掌控，随时可加密、可同步、可导出。
+            QNote 把块级写作、大纲与思维导图联动、高亮与记忆胶带复盘、问答背诵与专注计时，收进同一个本地文件夹。<br class="desktop-break" />
+            无需注册账号，内容由你本地掌控，随时可加密、可同步、可导出。
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#download">
-              下载 macOS 桌面版
+              下载客户端
               <svg><use href="#i-arrow" /></svg>
             </a>
             <a class="button button-ghost" href="#tour">浏览真实界面</a>
           </div>
           <ul class="hero-meta" aria-label="支持平台与特性">
             <li>macOS 桌面端（Apple Silicon / Intel）</li>
-            <li>Android 近期到来 · Coming soon</li>
+            <li>Android 移动端（arm64）</li>
             <li>其他端内测中</li>
             <li><span class="meta-dot"></span>本地文件 · 无需注册</li>
           </ul>
@@ -213,8 +213,8 @@
           <div class="updates-head">
             <div>
               <span class="section-kicker">最近更新</span>
-              <h2>v0.1.12：把<span class="nowrap">「专注」</span>补进日常工作流</h2>
-              <p>两天里连续两版，主题都是收口：目录栏与顶栏归位，闪念详情用上宽屏，专注从附属计时器变成贯穿任务与记录的闭环。</p>
+              <h2>v0.1.13：界面<span class="nowrap">收干净</span>，安卓端也跑起来了</h2>
+              <p>这一版的主题是做减法：目录页去掉解释性文字，按钮只留图标；顺带把悬浮窗的目录改成独立栏，并给安卓端补上专注计时的常驻通知。</p>
             </div>
             <a
               class="text-link"
@@ -225,6 +225,21 @@
           </div>
 
           <div class="updates-grid">
+            <article class="update-card">
+              <span class="update-tag">v0.1.13</span>
+              <h3>界面做减法</h3>
+              <p>目录页删掉「当前层级目录」「按当前层实时读取」这类只为解释而存在的文字，操作按钮统一只留图标、悬停时给出提示；文件序号改为取自文件名，标题里不再重复一遍编号。</p>
+            </article>
+            <article class="update-card">
+              <span class="update-tag">v0.1.13</span>
+              <h3>悬浮窗目录独立成栏</h3>
+              <p>悬浮窗口的目录改为主窗口同款的独立栏：可在正文左右换边、一键收起，顶栏也能随时开关；窗口太窄时目录自动让位给正文。</p>
+            </article>
+            <article class="update-card">
+              <span class="update-tag">v0.1.13</span>
+              <h3>安卓端正式发布</h3>
+              <p>专注计时挂在系统常驻通知上，剩余时间由系统自己跳秒，切后台甚至进程被回收也依然准确；「开始一次专注」面板可先选时长与关联任务。</p>
+            </article>
             <article class="update-card">
               <span class="update-tag">v0.1.12</span>
               <h3>专注闭环</h3>
@@ -266,7 +281,7 @@
             <h2>写下来只是开始，<br />理解、记住并行动才是目的。</h2>
           </div>
           <div class="story-body">
-            <p class="story-lead">很多笔记软件只回答了前半句：“怎样把文字存进数据库”。写完之后呢？资料越积越多，摘录找不到上下文，背诵得切去卡片软件，待办散落在各处从未被看见。</p>
+            <p class="story-lead">「怎样把文字存进去」只是前半句。写完之后呢？资料越积越多，摘录找不到上下文，背诵得切去卡片软件，待办散落在各处从未被看见。</p>
             <p>QNote 试图把整条知识工作流收拢到一个安静的桌面空间里：你可以用块级富文本和双栏视图沉浸写作，一键切换大纲与思维导图梳理结构；阅读时用三层高亮、彩色下划线与记忆胶带标出重点，再直接沉淀为精华笔记或问答卡片，结合随记时间线与全库任务日历，让每一次思考都有下文。</p>
             <blockquote>
               <p>好工具应该像一张安静的书桌，<br />摊开是灵感与资料，合上是一套可随时复盘的知识系统。</p>
@@ -328,7 +343,7 @@
           <div class="section-heading reveal">
             <span class="section-kicker">核心能力矩阵</span>
             <h2>全链路设计，让知识真正流转起来</h2>
-            <p>不靠堆砌浮夸插件，每个模块都为“写得顺、理得清、记得住、用得上”而协同工作。</p>
+            <p>每个模块都为“写得顺、理得清、记得住、用得上”而协同工作。</p>
           </div>
 
           <div class="feature-grid">
@@ -339,7 +354,7 @@
                 <p>内置表格自动列宽、提示框、折叠块、加密隐藏块、步骤条、多栏布局、标签页、子页面卡片、KaTeX 公式与 Mermaid 图表。支持左右分屏对照、双栏书本模式、独立置顶浮窗（PiP）与阅读锁定，长文写作和资料比对从容不迫。</p>
               </div>
               <div class="feature-tags">
-                <span>25+ 内容块</span>
+                <span>块级组件</span>
                 <span>左右分屏 / 双栏阅读</span>
                 <span>置顶浮窗 PiP</span>
                 <span>KaTeX &amp; Mermaid</span>
@@ -427,7 +442,7 @@
               <span class="section-kicker">快速上手</span>
               <h2>三分钟，建立你的本地知识库</h2>
               <p>不需要复杂的服务器部署或云端注册流程，下载打开即可开始写作与复盘，其余高级能力随用随开。</p>
-              <a class="workflow-link" href="#download">前往下载 macOS 版 <svg><use href="#i-arrow" /></svg></a>
+              <a class="workflow-link" href="#download">前往下载客户端 <svg><use href="#i-arrow" /></svg></a>
             </div>
             <ol class="workflow-steps">
               <li>
@@ -493,7 +508,7 @@
           <div class="download-heading">
             <span class="section-kicker">开始使用</span>
             <h2>下载 QNote</h2>
-            <p>当前公开发布版本 <strong data-qv>v0.1.13</strong> · macOS 安装包统一发布在 GitHub Releases</p>
+            <p>当前公开发布版本 <strong data-qv>v0.1.13</strong> · macOS 与 Android 安装包统一发布在 GitHub Releases</p>
             <div class="release-links">
               <a href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">查看发行说明 <svg><use href="#i-arrow" /></svg></a>
               <a href="https://github.com/Qingstudio/qnote/issues" target="_blank" rel="noopener noreferrer">问题与反馈 <svg><use href="#i-arrow" /></svg></a>
@@ -533,38 +548,44 @@
               </div>
             </article>
 
-            <article class="download-card download-card-upcoming" aria-label="其他平台开发与内测进度">
+            <article class="download-card" data-platform="android">
               <div class="platform-top">
-                <span class="platform-badge">多端规划</span>
-                <span class="platform-note">持续推进中</span>
+                <span class="platform-badge">Android 移动端 · 现已发布</span>
+                <span class="platform-note"><span data-qv>v0.1.13</span> · APK 安装包</span>
               </div>
-              <h3>其他平台进展</h3>
-              <p>为保证本地存储可靠性与交互一致性，目前优先开放 macOS 正式版下载；移动端与其他桌面端正在密集打磨中。</p>
-              <div class="upcoming-list">
-                <div class="upcoming-item">
-                  <div class="upcoming-head">
-                    <strong>Android 移动端</strong>
-                    <span class="status-pill status-pill-soon">Coming soon</span>
-                  </div>
-                  <p>安卓版本近期将会到来，Coming soon！支持本地目录 / SAF 读写、随记速记、高亮复盘与 WebDAV 同步。</p>
-                </div>
-                <div class="upcoming-item">
-                  <div class="upcoming-head">
-                    <strong>Windows / Linux 等其他端</strong>
-                    <span class="status-pill status-pill-beta">内测中</span>
-                  </div>
-                  <p>其他端目前正在内测中，待核心功能与兼容稳定性验证完成后将陆续开放公开下载。</p>
-                </div>
+              <h3>Android 版下载</h3>
+              <p>与桌面端共用同一套本地文件：支持 SAF 目录读写、随记速记、高亮复盘、专注计时与 WebDAV 同步，安装后直接打开你已有的笔记库。</p>
+              <ul class="download-specs">
+                <li><svg><use href="#i-check" /></svg>安装包约 6.5 MB，无需注册账号</li>
+                <li><svg><use href="#i-check" /></svg>专注计时走系统通知倒计时，切后台也不断</li>
+                <li><svg><use href="#i-check" /></svg>与桌面端共用 .qn / .md 文件，可各自独立使用</li>
+              </ul>
+              <div class="download-actions">
+                <a
+                  class="button button-primary button-block"
+                  href="https://github.com/Qingstudio/qnote/releases/latest/download/QNote-0.1.13-Android-arm64.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg><use href="#i-download" /></svg>下载 APK
+                </a>
+                <a
+                  class="button button-ghost button-block"
+                  href="https://github.com/Qingstudio/qnote/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg><use href="#i-arrow" /></svg>查看发行说明
+                </a>
               </div>
-              <a class="text-download" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">关注 GitHub 发布动态 <svg><use href="#i-arrow" /></svg></a>
             </article>
           </div>
 
           <div class="android-note">
             <span class="android-dot" aria-hidden="true"></span>
-            <p><strong>全平台同步预告：</strong>当前仅开放 macOS 客户端公开下载；<strong>Android 版本近期将会到来（Coming soon）</strong>，<strong>其他端正在内测中</strong>。</p>
+            <p><strong>其他端进展：</strong>Windows 与 Linux 版本正在内测中，核心体验与兼容性验证完成后会陆续开放下载。</p>
           </div>
-          <p class="version-note">QNote <span data-qv>v0.1.13</span> 是当前公开版本，约 5 MB；页面里介绍的专注闭环、闪念双栏等能力均已在 <span data-qv>v0.1.13</span> 中实现。升级前建议先为重要本地笔记库保留独立备份，并阅读对应版本的发行说明。</p>
+          <p class="version-note">QNote <span data-qv>v0.1.13</span> 是当前公开版本，macOS 安装包约 5 MB、Android 约 6.5 MB；这一版里精简后的目录界面、可换边的悬浮窗目录栏，以及安卓端的专注通知都已包含在内。升级前建议先为重要本地笔记库保留独立备份，并阅读对应版本的发行说明。</p>
 
           <details class="install-help">
             <summary>macOS 安装与使用提示<svg><use href="#i-chevron" /></svg></summary>
@@ -594,8 +615,8 @@
               <p>所有笔记都保存在你自己选定的本地文件夹中，以结构化 .qn 或标准 .md 文件形式存在，图片与附件也在本地目录内。QNote 不要求注册官方账号，也不会静默上传你的数据；针对隐私内容，还支持单篇、文件夹或整库级别的 AES-256-GCM 加密。</p>
             </details>
             <details>
-              <summary>目前支持哪些平台？Android 和 Windows 什么时候能用？<svg><use href="#i-chevron" /></svg></summary>
-              <p>当前公开下载仅提供 macOS 桌面端（同时支持 Apple Silicon 与 Intel 芯片）。Android 版本近期将会到来（Coming soon），Windows、Linux 等其他端目前处于内测中，待核心体验稳定后会第一时间在 GitHub Releases 公布。</p>
+              <summary>目前支持哪些平台？Windows 和 Linux 什么时候能用？<svg><use href="#i-chevron" /></svg></summary>
+              <p>现在可以直接下载 macOS 桌面端（支持 Apple Silicon 与 Intel 芯片）与 Android 移动端（arm64），两类安装包都在 GitHub Releases。Windows、Linux 等其他端目前处于内测中，核心体验稳定后会第一时间在 GitHub Releases 公布。</p>
             </details>
             <details>
               <summary>不登录账号，如何跨设备同步？<svg><use href="#i-chevron" /></svg></summary>
@@ -603,7 +624,7 @@
             </details>
             <details>
               <summary>与传统 Markdown 笔记或双链软件有什么不同？<svg><use href="#i-chevron" /></svg></summary>
-              <p>QNote 不只提供基础编辑，而是打通了“25+ 块级排版 + 大纲/思维导图双向同步 + 三层高亮/记忆胶带复习 + 问答背诵 + 随记时间线 + 全库任务日历”的完整学习与创作闭环，减少在多款工具间来回切换的割裂感。</p>
+              <p>QNote 不只提供基础编辑，而是把块级排版、大纲与思维导图双向同步、高亮与记忆胶带复习、问答背诵、随记时间线、全库任务日历连成一条完整的学习与创作闭环，减少在多款工具之间来回切换的割裂感。</p>
             </details>
             <details>
               <summary>笔记能无损迁移或导出到其他工具吗？<svg><use href="#i-chevron" /></svg></summary>
@@ -621,8 +642,8 @@
         <div class="container final-cta-inner">
           <img src="assets/qnote-mark.svg" width="56" height="56" alt="" loading="lazy" />
           <h2>把思考留给自己，把知识真正记住。</h2>
-          <p>下载 QNote macOS 版，从今天的第一篇笔记开始。</p>
-          <a class="button button-light" href="#download">下载 macOS 版 <svg><use href="#i-arrow" /></svg></a>
+          <p>下载 QNote 客户端，从今天的第一篇笔记开始。</p>
+          <a class="button button-light" href="#download">下载客户端 <svg><use href="#i-arrow" /></svg></a>
         </div>
       </section>
     </main>
@@ -653,8 +674,8 @@
         "@type": "SoftwareApplication",
         "name": "QNote",
         "applicationCategory": "ProductivityApplication",
-        "operatingSystem": "macOS",
-        "softwareVersion": "0.1.12",
+        "operatingSystem": ["macOS", "Android"],
+        "softwareVersion": "0.1.13",
         "description": "本地优先的全链路知识工作台，集 25+ 块级写作、大纲与思维导图双向联动、三层高亮与记忆胶带复盘、随记时间线、问答背诵与 AES-256 本地加密于一体。",
         "downloadUrl": "https://github.com/Qingstudio/qnote/releases/latest"
       }
