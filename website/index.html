@@ -99,6 +99,7 @@
         </a>
         <nav class="main-nav" id="main-nav" aria-label="主导航">
           <a href="#showcase">产品</a>
+          <a href="#tour">界面预览</a>
           <a href="#engineering">工程档案</a>
           <a href="#about">关于作者</a>
           <a href="#download">下载</a>
@@ -586,29 +587,10 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
           <div class="section-heading section-heading-left">
             <span class="section-kicker">真实界面预览</span>
             <h2>克制有序的桌面工作空间</h2>
-            <p>去掉冗余视觉噪音，把画布留给文字、结构与思考本身。点击下方标签切换查看 QNote 的主要工作视图。</p>
+            <p>去掉冗余视觉噪音，把画布留给文字、结构与思考本身。先看两段实拍操作，再用标签切换静态大图。</p>
           </div>
 
-          <div class="tour-tabs" role="tablist" aria-label="产品界面场景">
-            <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-tape" data-shot="tape" data-title="记忆胶带遮盖自测" data-description="在正文语境中直接用三色记忆胶带遮盖关键概念，先思考回忆再轻点揭晓，让精读自带主动回忆机制。">记忆胶带遮盖</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="highlights" data-title="三层高亮与只读复盘视图" data-description="红、黄、绿三层重要度分层标记，一键进入只读复盘视图按等级筛选重点，并随时定位回原文语境。" tabindex="-1">三层高亮复盘</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mindmap" data-shot="mindmap" data-title="大纲笔记 ↔ 思维导图双向联动（静谧夜主题）" data-description="同一份大纲与思维导图完全同源，支持向右与左右发散布局；静谧夜暗黑主题下结构脉络依然清晰锐利。" tabindex="-1">大纲 ↔ 思维导图</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="qa" data-title="问答块整理与专注背诵" data-description="将核心考点整理为可折叠问答卡片，默认收起答案先做脑内提取，配合专注背诵模式逐条攻克。" tabindex="-1">问答专注背诵</button>
-            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="calendar" data-title="Daily Hub 每日中心与全库任务聚合" data-description="暗黑主题下展示月历、各篇笔记自动汇总的当日任务（勾选即回写原文）、每日笔记与周期回顾。" tabindex="-1">每日中心与日历</button>
-          </div>
-
-          <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-tape">
-            <div class="tour-caption">
-              <div>
-                <h3 id="tour-title">记忆胶带遮盖自测</h3>
-                <p id="tour-description">在正文语境中直接用三色记忆胶带遮盖关键概念，先思考回忆再轻点揭晓，让精读自带主动回忆机制。</p>
-              </div>
-              <a id="tour-original" href="assets/tape.webp" target="_blank" rel="noopener">查看原图 <svg><use href="#i-arrow" /></svg></a>
-            </div>
-            <div class="tour-image-frame">
-              <img id="tour-image" src="assets/tape.webp" width="1600" height="1000" alt="QNote 记忆胶带遮盖自测界面" loading="lazy" />
-            </div>
-          </div>
+          <p class="tour-demos-note">实拍操作 · 滚到这里自动播放的循环录屏</p>
 
           <div class="tour-demos">
             <figure class="demo-clip">
@@ -649,6 +631,27 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
                 <span>点一下切换视图，结构不用复制到第二款软件</span>
               </figcaption>
             </figure>
+          </div>
+
+          <div class="tour-tabs" role="tablist" aria-label="产品界面场景">
+            <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-tape" data-shot="tape" data-title="记忆胶带遮盖自测" data-description="在正文语境中直接用三色记忆胶带遮盖关键概念，先思考回忆再轻点揭晓，让精读自带主动回忆机制。">记忆胶带遮盖</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="highlights" data-title="三层高亮与只读复盘视图" data-description="红、黄、绿三层重要度分层标记，一键进入只读复盘视图按等级筛选重点，并随时定位回原文语境。" tabindex="-1">三层高亮复盘</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mindmap" data-shot="mindmap" data-title="大纲笔记 ↔ 思维导图双向联动（静谧夜主题）" data-description="同一份大纲与思维导图完全同源，支持向右与左右发散布局；静谧夜暗黑主题下结构脉络依然清晰锐利。" tabindex="-1">大纲 ↔ 思维导图</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="qa" data-title="问答块整理与专注背诵" data-description="将核心考点整理为可折叠问答卡片，默认收起答案先做脑内提取，配合专注背诵模式逐条攻克。" tabindex="-1">问答专注背诵</button>
+            <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="calendar" data-title="Daily Hub 每日中心与全库任务聚合" data-description="暗黑主题下展示月历、各篇笔记自动汇总的当日任务（勾选即回写原文）、每日笔记与周期回顾。" tabindex="-1">每日中心与日历</button>
+          </div>
+
+          <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tab-tape">
+            <div class="tour-caption">
+              <div>
+                <h3 id="tour-title">记忆胶带遮盖自测</h3>
+                <p id="tour-description">在正文语境中直接用三色记忆胶带遮盖关键概念，先思考回忆再轻点揭晓，让精读自带主动回忆机制。</p>
+              </div>
+              <a id="tour-original" href="assets/tape.webp" target="_blank" rel="noopener">查看原图 <svg><use href="#i-arrow" /></svg></a>
+            </div>
+            <div class="tour-image-frame">
+              <img id="tour-image" src="assets/tape.webp" width="1600" height="1000" alt="QNote 记忆胶带遮盖自测界面" loading="lazy" />
+            </div>
           </div>
         </div>
       </section>
