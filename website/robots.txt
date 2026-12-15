@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qingstudio.github.io/qnote/sitemap.xml

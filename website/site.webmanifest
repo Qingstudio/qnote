@@ -1,0 +1,23 @@
+{
+  "name": "QNote",
+  "short_name": "QNote",
+  "description": "本地优先的深度阅读与知识工作台：块级写作、大纲与思维导图同源、高亮与记忆胶带、问答背诵与任务日历。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#f7f8f5",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/qnote-mark.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
