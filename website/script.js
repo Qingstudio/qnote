@@ -1,5 +1,4 @@
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const saveData = navigator.connection?.saveData === true;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -118,8 +117,8 @@
     syncVideoButton(video, wrap);
   }
 
-  // 省流量模式或用户偏好减少动态效果时，不自动播放，保留手动播放按钮
-  if (videos.length && !reduceMotion.matches && !saveData && "IntersectionObserver" in window) {
+  // 静音自动播放：滚入视口即播，滚出视口暂停（HTML 上同时带 autoplay，首屏加载即可播放）
+  if (videos.length && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
