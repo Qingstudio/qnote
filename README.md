@@ -4,9 +4,9 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-> **Fluid · Minimal · Restrained · Lightweight** — A local-first learning & writing workspace where **Write, Read, Ask, Recite, and Review** live in one folder. Built for **macOS (Apple Silicon / Intel)** and **Android**.
+> **Fluid · Minimal · Restrained · Lightweight** — A local-first learning & writing workspace where **Write, Read, Ask, Recite, and Review** live in one folder. Built for **macOS (Apple Silicon)** and **Android**.
 >
-> Latest release: **v0.1.10** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+> Latest release: **v0.1.16** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory account, no cloud lock-in. Sync securely between desktop and mobile via **WebDAV (with built-in Jianguoyun rate-limit protection)**, **S3**, or **CalDAV**.
 
@@ -22,7 +22,7 @@ All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory a
 
 | ✍️ Fluid Writing | 🧠 Deep Learning Loop | 📱 Cross-Platform |
 | --- | --- | --- |
-| Block-level TipTap editor with 11 built-in typography styles, 12 curated fonts, tables, KaTeX math, Mermaid diagrams, Markdown code-block preview, section folding, and one-click rule-based document polish. | Built-in **Newspaper Clipping** split mode, 3-level semantic highlights & underlines, **Outline ↔ Mind Map** two-way sync, and dedicated **Q&A Recitation** mode. | Native **macOS** (Apple Silicon & Intel) and **Android** apps sharing the same local-first storage and WebDAV/CalDAV sync. |
+| Block-level TipTap editor with 11 built-in typography styles, 12 curated fonts, tables, KaTeX math, Mermaid diagrams, Markdown code-block preview, section folding, and one-click rule-based document polish. | Built-in **Newspaper Clipping** split mode, 3-level semantic highlights & underlines, **Outline ↔ Mind Map** two-way sync, and dedicated **Q&A Recitation** mode. | Native **macOS** (Apple Silicon) and **Android** apps sharing the same local-first storage and WebDAV/CalDAV sync. |
 
 ## See it in action
 
@@ -48,6 +48,7 @@ All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory a
 | **Learning & Review** | Q&A blocks, Q&A dropbox, dedicated Recitation mode, Memory Tape masking, and 16-rule deterministic **One-Click Document Polish** |
 | **Tasks & Goals** | **Today** (weekday repeat habits + daily focus), **Goals** (numeric tracking, equal-stage splitting, 3-level annual/quarterly tree, unlockable rewards), **All** (`By Task` / `By Note` segmented progress cards) |
 | **Sync & Platforms** | macOS (`aarch64` / `x86_64` DMG) & Android (`arm64-v8a` APK); WebDAV, S3-compatible image hosting, CalDAV calendar sync; local file history & one-click Markdown export |
+| **Entry & Delivery** | **Command palette (⌘⇧P)** for views, settings and editor actions; export to standalone HTML, **Word (.docx)** and **PDF with cover + TOC**; rich-text copy |
 
 ## Downloads
 
