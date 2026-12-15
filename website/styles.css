@@ -508,6 +508,7 @@ svg {
 }
 
 .hero-demo {
+  min-width: 0;
   max-width: none;
   margin: 0;
 }
@@ -515,7 +516,7 @@ svg {
 .hero-demo-frame {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 960 / 696;
+  aspect-ratio: 16 / 9;
   border: 1px solid rgba(30, 40, 55, 0.12);
   border-radius: 18px;
   background: #fff;
@@ -2892,7 +2893,7 @@ a.contact-row:hover .contact-arrow {
   }
 
   .hero-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     text-align: center;
   }
