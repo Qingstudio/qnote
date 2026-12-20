@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-version="v0.1.16" data-android-version="v0.1.13">
+<html lang="zh-CN" data-version="v0.1.17" data-android-version="v0.1.13">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -167,9 +167,9 @@
           <div class="hero-copy">
             <p class="eyebrow hero-eyebrow">
               <span class="status-dot" aria-hidden="true"></span>
-              <span data-qv>v0.1.16</span>
+              <span data-qv>v0.1.17</span>
               <span class="eyebrow-sep" aria-hidden="true">·</span>
-              <time data-qv-date datetime="2026-12-15">2026-12-15</time> 更新
+              <time data-qv-date datetime="2026-12-20">2026-12-20</time> 更新
               <span class="eyebrow-sep eyebrow-sep-tail" aria-hidden="true">·</span>
               <span class="eyebrow-tail">macOS 与 Android 均已开放</span>
             </p>
@@ -658,7 +658,7 @@
             </a>
             <div class="contact-row contact-status">
               <svg><use href="#i-spark" /></svg>
-              <span><strong>最近更新</strong><small><span data-qv>v0.1.16</span> · <time data-qv-date datetime="2026-12-15">2026-12-15</time></small></span>
+              <span><strong>最近更新</strong><small><span data-qv>v0.1.17</span> · <time data-qv-date datetime="2026-12-20">2026-12-20</time></small></span>
             </div>
             <p class="contact-note">这个页面就是作品集：产品判断、工程记录与 AI 协作方法都在上面。需要更详细的简历，欢迎通过 Issues 联系。</p>
           </aside>
@@ -670,7 +670,7 @@
           <div class="download-heading">
             <span class="section-kicker">开始使用</span>
             <h2>下载 QNote</h2>
-            <p>当前公开版本 <strong data-qv>v0.1.16</strong> · 最近更新 <time data-qv-date datetime="2026-12-15">2026-12-15</time> · 安装包统一发布在 GitHub Releases</p>
+            <p>当前公开版本 <strong data-qv>v0.1.17</strong> · 最近更新 <time data-qv-date datetime="2026-12-20">2026-12-20</time> · 安装包统一发布在 GitHub Releases</p>
             <div class="release-links">
               <a href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">查看发行说明 <svg><use href="#i-arrow" /></svg></a>
               <a href="https://github.com/Qingstudio/qnote/issues" target="_blank" rel="noopener noreferrer">问题与反馈 <svg><use href="#i-arrow" /></svg></a>
@@ -681,7 +681,7 @@
             <article class="download-card is-recommended" data-platform="mac">
               <div class="platform-top">
                 <span class="platform-badge">macOS 桌面端 · 已发布</span>
-                <span class="platform-note"><span data-qv>v0.1.16</span> · DMG 安装包</span>
+                <span class="platform-note"><span data-qv>v0.1.17</span> · DMG 安装包</span>
               </div>
               <h3>macOS 版下载</h3>
               <p>原生 Tauri + Rust 构建，安装包约 5.6 MB。当前提供 Apple Silicon（arm64）DMG 安装包，适配 M 系列芯片。</p>
@@ -994,8 +994,8 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
                 <div class="updates-head">
                   <div>
                     <span class="section-kicker">最近更新</span>
-                    <h2>最近一版：任务日历打通、设置中心重构与阅读 HUD</h2>
-                    <p>这一版把任务与日历连成一条线、设置中心重排为八个分组并支持搜索、重做闪念的记录与回看闭环，还带来阅读 HUD、视角切片、多块编辑与 AI 学习助手。</p>
+                    <h2>最近一版：试题块、卡片背诵与双端 UI 2.0</h2>
+                    <p>新增独立试题块与完整学习闭环，按标题切卡的卡片背诵模式上线；外部富文本粘贴保真、附件自愈与纠错，桌面端与 Android 端界面同步升级。</p>
                     <p class="updates-next">下一版仍在打磨中，具体内容以 Release 说明为准。</p>
                   </div>
                   <a
@@ -1007,6 +1007,16 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
                 </div>
 
                 <div class="updates-grid">
+                  <article class="update-card">
+                    <div class="update-meta"><span class="update-tag">v0.1.17</span><time datetime="2026-12-20">2026-12-20</time></div>
+                    <h3>试题块与卡片背诵</h3>
+                    <p>独立试题块支持单选、多选与简答自评，笔记头部即可开始做题；卡片背诵按标题自动切卡，支持四态自评、固定目录、手势与快捷键。</p>
+                  </article>
+                  <article class="update-card">
+                    <div class="update-meta"><span class="update-tag">v0.1.17</span><time datetime="2026-12-20">2026-12-20</time></div>
+                    <h3>粘贴保真与双端 UI 2.0</h3>
+                    <p>富文本粘贴保留表格、代码块与公式，远程图片自动落盘并支持缺失自愈；桌面顶栏、目录页、Android 文件夹与记笔记界面统一升级。</p>
+                  </article>
                   <article class="update-card">
                     <div class="update-meta"><span class="update-tag">v0.1.16</span><time datetime="2026-12-15">2026-12-15</time></div>
                     <h3>任务、日历与设置重做</h3>
@@ -1051,11 +1061,6 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
                     <div class="update-meta"><span class="update-tag">v0.1.13</span><time datetime="2026-12-08">2026-12-08</time></div>
                     <h3>安卓端正式发布</h3>
                     <p>专注计时挂到系统常驻通知，剩余时间由系统自己跳秒；「开始一次专注」面板可先选时长与关联任务。</p>
-                  </article>
-                  <article class="update-card">
-                    <div class="update-meta"><span class="update-tag">v0.1.12</span><time datetime="2026-12-07">2026-12-07</time></div>
-                    <h3>专注闭环</h3>
-                    <p>任务页新增「专注」页签：预设时长、关联任务、暂停与重置；完成的会话按日进入时间轴并汇总本周时长。</p>
                   </article>
                 </div>
               </div>
@@ -1120,7 +1125,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
           <a href="https://github.com/Qingstudio" target="_blank" rel="noopener noreferrer">@Qingstudio</a>
           <a href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">macOS 版</a>
           <a data-apk-link href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">Android APK</a>
-          <span class="footer-status"><span data-qv>v0.1.16</span> · <time data-qv-date datetime="2026-12-15">2026-12-15</time></span>
+          <span class="footer-status"><span data-qv>v0.1.17</span> · <time data-qv-date datetime="2026-12-20">2026-12-20</time></span>
         </div>
       </div>
 
@@ -1160,8 +1165,8 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
             "applicationCategory": "ProductivityApplication",
             "applicationSubCategory": "Note-taking",
             "operatingSystem": ["macOS", "Android"],
-            "softwareVersion": "0.1.16",
-            "dateModified": "2026-12-15",
+            "softwareVersion": "0.1.17",
+            "dateModified": "2026-12-20",
             "inLanguage": "zh-CN",
             "isAccessibleForFree": true,
             "offers": {
