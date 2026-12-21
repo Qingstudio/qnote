@@ -6,7 +6,7 @@
 
 > **Fluid · Minimal · Restrained · Lightweight** — A local-first learning & writing workspace where **Write, Read, Ask, Recite, and Review** live in one folder. Built for **macOS (Apple Silicon)** and **Android**.
 >
-> Latest release: **v0.1.17** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+> Latest release: **v0.1.18** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory account, no cloud lock-in. Sync securely between desktop and mobile via **WebDAV (with built-in Jianguoyun rate-limit protection)**, **S3**, or **CalDAV**.
 
@@ -45,14 +45,14 @@ All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory a
 | **Writing** | WYSIWYG block editor; headings with section folding; tables with auto-fit columns; code blocks with syntax highlighting, Mermaid diagrams & live Markdown preview; KaTeX math; 5-color callouts; toggle & secret-encrypted blocks; tab groups, dual columns & step timelines |
 | **Typography** | 11 built-in reading/writing/technical/publishing styles + 12 curated fonts (incl. LXGW WenKai, Inter, Noto Serif, JetBrains Mono) + 5 app themes |
 | **Reading & Clipping** | Native 100%-width PDF reader with highlights & split-pane notes; isolated offline HTML preview; **Clip-to-Article** split workspace |
-| **Learning & Review** | Q&A blocks, Q&A dropbox, dedicated Recitation mode, Memory Tape masking, and 16-rule deterministic **One-Click Document Polish** |
+| **Learning & Review** | Q&A blocks, unified Review Center, card recitation with H1–H4 sections, exam blocks and full-library mistake book, Memory Tape masking, and 16-rule deterministic **One-Click Document Polish** |
 | **Tasks & Goals** | **Today** (weekday repeat habits + daily focus), **Goals** (numeric tracking, equal-stage splitting, 3-level annual/quarterly tree, unlockable rewards), **All** (`By Task` / `By Note` segmented progress cards) |
-| **Sync & Platforms** | macOS (`aarch64` / `x86_64` DMG) & Android (`arm64-v8a` APK); WebDAV, S3-compatible image hosting, CalDAV calendar sync; local file history & one-click Markdown export |
+| **Sync & Platforms** | macOS (Apple Silicon `arm64` DMG) & Android (`arm64-v8a` APK); WebDAV, S3-compatible storage, CalDAV calendar sync; local file history & one-click Markdown export |
 | **Entry & Delivery** | **Command palette (⌘⇧P)** for views, settings and editor actions; export to standalone HTML, **Word (.docx)** and **PDF with cover + TOC**; rich-text copy |
 
 ## Downloads
 
-Pre-built installers for **macOS** and **Android** are published on **[GitHub Releases](https://github.com/Qingstudio/qnote/releases)**.
+Pre-built installers for **macOS (Apple Silicon)** and **Android** are published on **[GitHub Releases](https://github.com/Qingstudio/qnote/releases)**. macOS builds are ad-hoc signed and not notarized; on first launch, allow QNote in **System Settings → Privacy & Security** if Gatekeeper blocks it.
 
 ## Documentation & Feedback
 
