@@ -6,7 +6,7 @@
 
 > **Fluid · Minimal · Restrained · Lightweight** — A local-first learning & writing workspace where **Write, Read, Ask, Recite, and Review** live in one folder. Built for **macOS (Apple Silicon)** and **Android**.
 >
-> Latest release: **v0.1.18** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+> Latest release: **v0.1.19** · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory account, no cloud lock-in. Sync securely between desktop and mobile via **WebDAV (with built-in Jianguoyun rate-limit protection)**, **S3**, or **CalDAV**.
 
@@ -22,7 +22,7 @@ All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory a
 
 | ✍️ Fluid Writing | 🧠 Deep Learning Loop | 📱 Cross-Platform |
 | --- | --- | --- |
-| Block-level TipTap editor with 11 built-in typography styles, 12 curated fonts, tables, KaTeX math, Mermaid diagrams, Markdown code-block preview, section folding, and one-click rule-based document polish. | Built-in **Newspaper Clipping** split mode, 3-level semantic highlights & underlines, **Outline ↔ Mind Map** two-way sync, and dedicated **Q&A Recitation** mode. | Native **macOS** (Apple Silicon) and **Android** apps sharing the same local-first storage and WebDAV/CalDAV sync. |
+| Block-level TipTap editor with 11 built-in typography styles, 12 curated fonts, four content widths, tables, KaTeX math, Mermaid diagrams, Markdown code-block preview, section folding, and one-click rule-based document polish. | **Study Center** with a local spaced-repetition daily review queue, H1–H4 card recitation (step reveal, inline editing, context peek), exam workbench, full-library mistake book and margin flashcards — plus 3-level semantic highlights & **Outline ↔ Mind Map** two-way sync. | Native **macOS** (Apple Silicon, with menu-bar quick panel & background residency) and **Android** apps sharing local-first storage, the study workbench and WebDAV/S3/CalDAV sync. |
 
 ## See it in action
 
@@ -42,13 +42,13 @@ All notes stay in your own folder as plain `.qn` or `.md` files—no mandatory a
 
 | Category | Capabilities |
 | --- | --- |
-| **Writing** | WYSIWYG block editor; headings with section folding; tables with auto-fit columns; code blocks with syntax highlighting, Mermaid diagrams & live Markdown preview; KaTeX math; 5-color callouts; toggle & secret-encrypted blocks; tab groups, dual columns & step timelines |
-| **Typography** | 11 built-in reading/writing/technical/publishing styles + 12 curated fonts (incl. LXGW WenKai, Inter, Noto Serif, JetBrains Mono) + 5 app themes |
+| **Writing** | WYSIWYG block editor; four content widths; headings with section folding; tables with auto-fit columns; code blocks with syntax highlighting, Mermaid diagrams & live Markdown preview; KaTeX math; 5-color callouts; toggle & secret-encrypted blocks; tab groups, dual columns & step timelines |
+| **Typography** | 11 built-in reading/writing/technical/publishing styles + 12 curated fonts (incl. LXGW WenKai, Inter, Noto Serif, JetBrains Mono) + 10 app themes |
 | **Reading & Clipping** | Native 100%-width PDF reader with highlights & split-pane notes; isolated offline HTML preview; **Clip-to-Article** split workspace |
-| **Learning & Review** | Q&A blocks, unified Review Center, card recitation with H1–H4 sections, exam blocks and full-library mistake book, Memory Tape masking, and 16-rule deterministic **One-Click Document Polish** |
-| **Tasks & Goals** | **Today** (weekday repeat habits + daily focus), **Goals** (numeric tracking, equal-stage splitting, 3-level annual/quarterly tree, unlockable rewards), **All** (`By Task` / `By Note` segmented progress cards) |
-| **Sync & Platforms** | macOS (Apple Silicon `arm64` DMG) & Android (`arm64-v8a` APK); WebDAV, S3-compatible storage, CalDAV calendar sync; local file history & one-click Markdown export |
-| **Entry & Delivery** | **Command palette (⌘⇧P)** for views, settings and editor actions; export to standalone HTML, **Word (.docx)** and **PDF with cover + TOC**; rich-text copy |
+| **Learning & Review** | **Study Center** with a spaced-repetition daily review queue (SM-2 style), H1–H4 card recitation (step-by-step reveal, in-place editing, context peek), margin flashcards (`⌘⇧K`), exam workbench (single / multiple / short answer, timed mode, open-book split, paper tags, targeted paper builder, batch & ZIP import), full-library mistake book, Memory Tape masking, and 16-rule deterministic **One-Click Document Polish** |
+| **Tasks & Goals** | **Today** (weekday repeat habits + Top 3 focus & today's note), **Goals** (numeric tracking, equal-stage splitting, 3-level annual/quarterly tree, unlockable rewards), **All** (`By Task` / `By Note` segmented progress cards) |
+| **Sync & Platforms** | macOS (Apple Silicon `arm64` DMG, menu-bar quick panel & background residency) & Android (`arm64-v8a` APK); WebDAV, S3-compatible storage, CalDAV calendar sync; local file history & one-click Markdown export |
+| **Entry & Delivery** | **Command palette (⌘⇧P)** for views, settings and editor actions; PiP floating note windows; export to standalone HTML, **Word (.docx)** and **PDF with cover + TOC**; rich-text copy |
 
 ## Downloads
 
