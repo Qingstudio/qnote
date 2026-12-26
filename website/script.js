@@ -331,6 +331,16 @@
     tapes[0]?.focus();
   });
 
+  const qaToggle = $("[data-qa-demo]");
+  const qaAnswer = $("[data-qa-answer]");
+  qaToggle?.addEventListener("click", () => {
+    if (!qaAnswer) return;
+    const open = qaToggle.getAttribute("aria-expanded") !== "true";
+    qaAnswer.hidden = !open;
+    qaToggle.setAttribute("aria-expanded", String(open));
+    qaToggle.textContent = open ? "收起答案" : "展开答案核对";
+  });
+
   $$("details").forEach((details) => {
     const summary = details.querySelector("summary");
     if (summary) summary.setAttribute("aria-expanded", String(details.open));
