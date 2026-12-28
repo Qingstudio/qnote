@@ -131,40 +131,69 @@
     navSections.forEach(({ section }) => spy.observe(section));
   }
 
-  const videoWraps = $$(".hero-demo");
-  const videos = [];
-  const syncVideoButton = (video, wrap) => {
-    const button = wrap.querySelector("[data-video-toggle]");
-    if (!button) return;
-    const playing = !video.paused && !video.ended;
-    button.setAttribute("aria-label", playing ? "暂停演示" : "播放演示");
-    button.innerHTML = `<svg aria-hidden="true"><use href="#i-${playing ? "pause" : "play"}" /></svg><span>${playing ? "暂停" : "播放"}</span>`;
+  const heroFrame = $("[data-hero-frame]");
+  const heroVideo = heroFrame?.querySelector("video");
+  const heroPosterImg = $("[data-hero-poster-img]", heroFrame || undefined);
+  const heroPosterTrigger = $("[data-hero-poster-trigger]", heroFrame || undefined);
+  const heroVideoControls = $("[data-hero-video-controls]", heroFrame || undefined);
+  const heroVideoToggle = heroVideoControls?.querySelector("[data-video-toggle]");
+  const syncHeroVideoButton = () => {
+    if (!heroVideo || !heroVideoToggle) return;
+    const playing = !heroVideo.paused && !heroVideo.ended;
+    heroVideoToggle.setAttribute("aria-label", playing ? "暂停演示" : "播放演示");
+    heroVideoToggle.innerHTML = `<svg aria-hidden="true"><use href="#i-${playing ? "pause" : "play"}" /></svg><span>${playing ? "暂停" : "播放"}</span>`;
   };
-  for (const wrap of videoWraps) {
-    const video = wrap.querySelector("video");
-    if (!video) continue;
-    videos.push({ video, wrap });
-    video.addEventListener("play", () => syncVideoButton(video, wrap));
-    video.addEventListener("pause", () => syncVideoButton(video, wrap));
-    wrap.querySelector("[data-video-toggle]")?.addEventListener("click", () => {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
+  const startHeroDemo = () => {
+    if (!heroVideo || !heroFrame) return;
+    heroFrame.dataset.state = "video";
+    if (heroPosterImg) heroPosterImg.hidden = true;
+    if (heroPosterTrigger) heroPosterTrigger.hidden = true;
+    heroVideo.hidden = false;
+    if (heroVideoControls) heroVideoControls.hidden = false;
+    const playing = heroVideo.play();
+    if (playing && typeof playing.catch === "function") playing.catch(() => showHeroPoster());
+    syncHeroVideoButton();
+  };
+  const showHeroPoster = () => {
+    if (!heroVideo || !heroFrame) return;
+    heroVideo.pause();
+    heroFrame.dataset.state = "poster";
+    heroVideo.hidden = true;
+    if (heroVideoControls) heroVideoControls.hidden = true;
+    if (heroPosterImg) heroPosterImg.hidden = false;
+    if (heroPosterTrigger) heroPosterTrigger.hidden = false;
+  };
+  if (heroVideo && heroFrame) {
+    heroVideo.addEventListener("play", syncHeroVideoButton);
+    heroVideo.addEventListener("pause", syncHeroVideoButton);
+    heroVideo.addEventListener("error", showHeroPoster);
+    heroVideo.addEventListener("click", () => {
+      if (heroVideo.paused) heroVideo.play().catch(() => {});
+      else heroVideo.pause();
     });
-    syncVideoButton(video, wrap);
-  }
-  if (videos.length && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const item = videos.find(({ video }) => video === entry.target);
-          if (!item) continue;
-          if (entry.isIntersecting) item.video.play().catch(() => {});
-          else item.video.pause();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    videos.forEach(({ video }) => observer.observe(video));
+    heroPosterTrigger?.addEventListener("click", startHeroDemo);
+    heroVideoToggle?.addEventListener("click", () => {
+      if (heroVideo.paused) heroVideo.play().catch(() => {});
+      else heroVideo.pause();
+    });
+    $("[data-hero-video-close]", heroFrame)?.addEventListener("click", showHeroPoster);
+    $$("[data-hero-play]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startHeroDemo();
+        heroFrame.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+    syncHeroVideoButton();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting && heroFrame.dataset.state === "video") heroVideo.pause();
+          }
+        },
+        { threshold: 0.2 },
+      ).observe(heroFrame);
+    }
   }
 
   const tabs = $$(".tour-tab");
@@ -329,6 +358,54 @@
       el.setAttribute("aria-pressed", "false");
     });
     tapes[0]?.focus();
+  });
+
+  const taskItems = $$("[data-task-demo]");
+  const taskStatus = $("[data-task-status]");
+  const syncTaskStatus = () => {
+    if (!taskStatus) return;
+    const done = taskItems.filter((item) => item.classList.contains("is-done")).length;
+    taskStatus.textContent =
+      done === taskItems.length
+        ? `${done} / ${taskItems.length} 已完成 · 原文复选框已全部同步勾选`
+        : `${done} / ${taskItems.length} 已完成 · 勾选后已写回原文`;
+  };
+  taskItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      const done = item.classList.toggle("is-done");
+      item.setAttribute("aria-pressed", String(done));
+      syncTaskStatus();
+    });
+  });
+  $("[data-task-reset]")?.addEventListener("click", () => {
+    taskItems.forEach((item) => {
+      item.classList.remove("is-done");
+      item.setAttribute("aria-pressed", "false");
+    });
+    syncTaskStatus();
+    taskItems[0]?.focus();
+  });
+  syncTaskStatus();
+
+  const studyPills = $$("[data-study-filter]");
+  const studyRows = $$("[data-study-row]");
+  const studyCount = $("[data-study-count]");
+  studyPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const filter = pill.dataset.studyFilter || "all";
+      studyPills.forEach((item) => {
+        const active = item === pill;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      let visible = 0;
+      studyRows.forEach((row) => {
+        const show = filter === "all" || row.dataset.studyRow === filter;
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (studyCount) studyCount.innerHTML = `${visible} <em>题</em>`;
+    });
   });
 
   const qaToggle = $("[data-qa-demo]");

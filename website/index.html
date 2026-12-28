@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-version="v0.1.22" data-android-version="v0.1.22">
+<html lang="zh-CN" data-version="v0.1.24" data-android-version="v0.1.22">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f8f5" />
-    <title>QNote — 本地优先的学习型笔记工作台</title>
+    <title>QNote — 把读过的资料，变成真正掌握的知识</title>
     <meta
       name="description"
-      content="QNote 把长文写作、三层高亮、大纲导图、记忆胶带、问答背诵、试卷错题、闪念与任务接在同一套本地文件上。不注册账号，支持 macOS 与 Android，可选 WebDAV / S3 同步。"
+      content="QNote 是本地优先的学习型笔记工作台：长文写作、PDF 阅读、大纲导图、记忆胶带、问答背诵、试卷错题与闪念任务，都落在同一个本地文件夹里。免注册，支持 macOS 与 Android，可选 WebDAV / S3 同步。"
     />
     <meta name="author" content="Qingstudio" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -16,20 +16,20 @@
     <meta property="og:site_name" content="QNote" />
     <meta property="og:url" content="https://qingstudio.github.io/qnote/" />
     <meta property="og:title" content="QNote — 把读过的资料，变成真正掌握的知识" />
-    <meta property="og:description" content="本地优先的学习型笔记工作台：写作、拆解、验证与回顾，全部落在同一个文件夹里。" />
+    <meta property="og:description" content="本地优先的学习型笔记工作台：写作、背诵、刷题与回顾，都在你自己的文件夹里完成。免注册，不上传。" />
     <meta property="og:image" content="https://qingstudio.github.io/qnote/assets/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="zh_CN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="QNote — 本地优先的学习型笔记工作台" />
-    <meta name="twitter:description" content="写作、拆解、验证与回顾，全部落在同一个本地文件夹里。" />
+    <meta name="twitter:description" content="写作、背诵、刷题与回顾，都在你自己的本地文件夹里完成。免注册，不上传。" />
     <meta name="twitter:image" content="https://qingstudio.github.io/qnote/assets/og-cover.jpg" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
-    <link rel="preload" as="image" href="assets/hero-demo-poster.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/shot-workspace-900.webp" imagesrcset="assets/shot-workspace-900.webp 900w, assets/shot-workspace.webp 1800w" imagesizes="(max-width: 760px) calc(100vw - 32px), 1080px" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="styles-product.css" />
     <script src="script.js" defer></script>
@@ -48,6 +48,12 @@
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" /></symbol>
       <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.2-6-2.7m12 5.2v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3.3 5.4 3.6 5.4 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" /></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7.5h8" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></symbol>
     </svg>
 
     <header class="site-header" id="site-header">
@@ -58,22 +64,21 @@
         </a>
         <nav class="main-nav" id="main-nav" aria-label="主导航">
           <a href="#highlights">核心特色</a>
-          <a href="#tour">界面</a>
-          <a href="#features">能力</a>
-          <a href="#why">适合谁</a>
-          <a href="#edge">差异</a>
+          <a href="#tour">界面实拍</a>
+          <a href="#features">完整能力</a>
+          <a href="#edge">差异对比</a>
           <a href="#craft">数据安全</a>
-          <a href="#download">下载</a>
-          <a class="nav-mobile-only" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#faq">常见问题</a>
+          <a class="nav-mobile-only" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer">GitHub 发布页</a>
         </nav>
         <div class="nav-actions">
-          <a class="icon-link github-link" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer" aria-label="访问 QNote GitHub 仓库">
+          <a class="icon-link github-link" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer" aria-label="访问 QNote GitHub 发布页">
             <svg><use href="#i-github" /></svg>
           </a>
           <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span><span></span>
           </button>
-          <a class="button button-small button-dark" href="#download">下载</a>
+          <a class="button button-small button-dark" href="#download">免费下载</a>
         </div>
       </div>
     </header>
@@ -85,53 +90,76 @@
           <div class="hero-copy">
             <p class="eyebrow hero-eyebrow">
               <span class="status-dot" aria-hidden="true"></span>
-              Qingstudio · <span data-qv>v0.1.22</span>
+              最新发布 <span data-qv>v0.1.24</span>
               <span class="eyebrow-sep" aria-hidden="true">·</span>
-              <time data-qv-date datetime="2026-12-24">2026-12-24</time> 更新
+              <time data-qv-date datetime="2026-12-28">2026-12-28</time>
               <span class="eyebrow-sep eyebrow-sep-tail" aria-hidden="true">·</span>
-              <span class="eyebrow-tail">macOS 与 Android 双端可用</span>
+              <span class="eyebrow-tail">macOS 与 Android 免费下载</span>
             </p>
             <h1>把读过的资料，<br /><span>变成真正掌握的知识。</span></h1>
-            <p class="hero-lead">QNote 是本地优先的学习型笔记工作台。长文写作、三层高亮、大纲导图、记忆胶带、问答背诵、试卷错题与闪念任务，全部接在同一套本地文件上。不注册账号，资料由你自己保管。</p>
+            <p class="hero-lead">QNote 是本地优先的学习型笔记工作台：长文写作、PDF 阅读、卡片背诵、试卷刷题与错题复盘，都在同一个本地文件夹里完成。不用注册账号，笔记不经过任何云端。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer" data-download-primary>
                 下载客户端
                 <svg aria-hidden="true"><use href="#i-download" /></svg>
               </a>
-              <a class="button button-ghost" href="#highlights">探索核心特色</a>
+              <button class="button button-ghost" type="button" data-hero-play>
+                <svg aria-hidden="true"><use href="#i-play" /></svg>
+                观看 30 秒演示
+              </button>
             </div>
             <ul class="hero-meta">
-              <li>macOS · Apple Silicon · 5.8 MB</li>
-              <li>Android · arm64</li>
-              <li>文件在本地 · 免注册</li>
+              <li>macOS Apple Silicon · DMG 约 5.9 MB</li>
+              <li>Android arm64 · APK 约 7.6 MB</li>
+              <li>免注册 · 本地文件</li>
               <li>可选 WebDAV / S3 同步</li>
             </ul>
           </div>
           <figure class="hero-demo" id="hero-stage">
-            <div class="hero-demo-frame">
+            <div class="hero-demo-frame" data-hero-frame data-state="poster">
+              <img
+                class="hero-poster-img"
+                src="assets/shot-workspace.webp"
+                srcset="assets/shot-workspace-900.webp 900w, assets/shot-workspace.webp 1800w"
+                sizes="(max-width: 760px) calc(100vw - 32px), 1080px"
+                width="1800"
+                height="1125"
+                alt="QNote macOS 桌面端三栏工作台实拍：左侧目录、中间正文、右侧大纲"
+                fetchpriority="high"
+                data-hero-poster-img
+              />
               <video
                 class="hero-demo-video"
                 poster="assets/hero-demo-poster.webp"
                 width="1920"
                 height="1080"
-                autoplay
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
                 aria-label="QNote 30 秒功能演示：从笔记、高亮到复习与任务"
+                hidden
               >
                 <source src="assets/demo-overview.mp4" type="video/mp4" />
               </video>
-              <button class="video-toggle" type="button" data-video-toggle aria-label="暂停演示">
-                <svg aria-hidden="true"><use href="#i-pause" /></svg>
-                <span>暂停</span>
+              <button class="hero-poster-trigger" type="button" data-hero-poster-trigger aria-label="播放 QNote 30 秒功能演示">
+                <span class="hero-play-ring"><svg aria-hidden="true"><use href="#i-play" /></svg></span>
+                <span class="hero-play-text">播放 30 秒功能演示</span>
               </button>
-              <span class="video-duration">0:30 · 静音循环</span>
+              <div class="hero-video-controls" data-hero-video-controls hidden>
+                <span class="video-duration">0:30 · 静音循环</span>
+                <div class="hero-video-buttons">
+                  <button class="video-toggle" type="button" data-video-toggle aria-label="暂停演示">
+                    <svg aria-hidden="true"><use href="#i-pause" /></svg>
+                    <span>暂停</span>
+                  </button>
+                  <button class="video-back" type="button" data-hero-video-close>返回截图</button>
+                </div>
+              </div>
             </div>
             <figcaption>
-              <span>30 秒看懂：从写笔记到复习验证的完整路径。</span>
-              <a href="#tour">查看全部界面截图 <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <span>上图为 QNote macOS 真实工作台界面；点击画面或上方按钮即可播放演示。</span>
+              <a href="#tour">浏览 9 个界面场景 <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
             </figcaption>
           </figure>
         </div>
@@ -140,35 +168,35 @@
       <section class="stat-strip" aria-label="产品关键数据">
         <div class="container stat-grid">
           <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true"><svg><use href="#i-download" /></svg></span>
+            <div>
+              <strong class="stat-value">5.9 MB</strong>
+              <span class="stat-label">macOS DMG 安装包</span>
+              <small>Rust + Tauri 2 原生内核，非套壳浏览器</small>
+            </div>
+          </div>
+          <div class="stat-item">
             <span class="stat-icon" aria-hidden="true"><svg><use href="#i-shield" /></svg></span>
             <div>
-              <strong class="stat-value">5.8 MB</strong>
-              <span class="stat-label">macOS 原生安装包</span>
-              <small>Rust + Tauri 2，打开即写</small>
+              <strong class="stat-value">0</strong>
+              <span class="stat-label">账号注册与中转上传</span>
+              <small>笔记只存你的磁盘，同步走自己的网盘</small>
             </div>
           </div>
           <div class="stat-item">
-            <span class="stat-icon" aria-hidden="true"><svg><use href="#i-check" /></svg></span>
+            <span class="stat-icon" aria-hidden="true"><svg><use href="#i-sliders" /></svg></span>
             <div>
-              <strong class="stat-value">2,500+</strong>
-              <span class="stat-label">自动化测试用例</span>
-              <small>类型检查 · Vitest · Rust 单测</small>
+              <strong class="stat-value">18 项</strong>
+              <span class="stat-label">本地文档整理规则</span>
+              <small>纯本机确定性执行，逐项开关可回滚</small>
             </div>
           </div>
           <div class="stat-item">
-            <span class="stat-icon" aria-hidden="true"><svg><use href="#i-edit" /></svg></span>
+            <span class="stat-icon" aria-hidden="true"><svg><use href="#i-layers" /></svg></span>
             <div>
               <strong class="stat-value">4 × 10</strong>
-              <span class="stat-label">排版风格 × 动态主题</span>
-              <small>主题包与模板包可导入导出</small>
-            </div>
-          </div>
-          <div class="stat-item">
-            <span class="stat-icon" aria-hidden="true"><svg><use href="#i-sync" /></svg></span>
-            <div>
-              <strong class="stat-value">0</strong>
-              <span class="stat-label">账号与云端锁定</span>
-              <small>AES-256 加密 · 可选自有同步</small>
+              <span class="stat-label">正文排版 × 界面主题</span>
+              <small>排版管正文质感，主题换界面配色</small>
             </div>
           </div>
         </div>
@@ -178,35 +206,35 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <span class="section-kicker">核心特色</span>
-            <h2>不止于记录，把「学会」做成闭环。</h2>
-            <p class="section-lead">多数笔记工具停在「写下来」。QNote 把收录、整理、拆解、验证与回顾接成一条路径，每一步都读写同一份本地文件。</p>
+            <h2>从「记下来」，到「真的学会」。</h2>
+            <p class="section-lead">很多笔记停在收藏和摘录。QNote 把收录、整理、拆解、验证和回顾接成一条路径，每一步读写的都是同一份本地文件。</p>
           </div>
 
           <ol class="loop-flow" aria-label="从输入到掌握的五步闭环" data-reveal>
             <li>
               <span class="loop-step">01</span>
               <strong>收录</strong>
-              <p>PDF、网页剪摘、闪念</p>
+              <p>PDF 精读、网页剪摘、闪念速记</p>
             </li>
             <li>
               <span class="loop-step">02</span>
               <strong>整理</strong>
-              <p>块级写作、大纲 ↔ 导图</p>
+              <p>块级写作、大纲 ↔ 思维导图</p>
             </li>
             <li>
               <span class="loop-step">03</span>
               <strong>拆解</strong>
-              <p>问答块、胶带、划词制卡</p>
+              <p>问答块、记忆胶带、划词制卡</p>
             </li>
             <li>
               <span class="loop-step">04</span>
               <strong>验证</strong>
-              <p>背诵、盲写、试卷与错题</p>
+              <p>卡片背诵、白纸盲写、试卷错题</p>
             </li>
             <li>
               <span class="loop-step">05</span>
               <strong>回顾</strong>
-              <p>今日行动、日历与任务</p>
+              <p>今日行动、日历排期、到期复习</p>
             </li>
           </ol>
 
@@ -214,28 +242,32 @@
             <article class="sig-card sig-card-wide sig-card-tape">
               <div class="sig-head">
                 <span class="feature-chip">主动回忆</span>
-                <h3>先在原文里考自己，再揭开核对</h3>
-                <p>把关键词、原文语境或结论贴成记忆胶带，复习时先凭记忆作答，点开才揭晓。胶带长在原文里，不必再另建一套卡片。</p>
+                <h3>先在原文里考自己，再点开核对</h3>
+                <p>关键词、结论或公式贴上记忆胶带就会遮住。复习时先凭印象回想，点击胶带揭晓——不用把笔记另抄一套卡片。</p>
               </div>
               <div class="tape-demo-box">
-                <p class="tape-demo-lead">试着回想这三处被遮住的内容，点击胶带核对：</p>
+                <p class="tape-demo-lead">试着补全这句话，点击彩色胶带核对答案：</p>
                 <p class="tape-sentence">
-                  读到关键处，先凭记忆说出
-                  <button type="button" class="demo-tape is-amber" data-tape-demo aria-pressed="false">核心概念</button>，
-                  卡住时再点开
-                  <button type="button" class="demo-tape is-blue" data-tape-demo aria-pressed="false">原文语境</button>，
-                  核对
-                  <button type="button" class="demo-tape is-green" data-tape-demo aria-pressed="false">是否记牢</button>。
+                  高效复习的关键是
+                  <button type="button" class="demo-tape is-amber" data-tape-demo aria-pressed="false">主动提取</button>，
+                  比反复重读更有效的间隔安排叫
+                  <button type="button" class="demo-tape is-blue" data-tape-demo aria-pressed="false">分散练习</button>；
+                  答错的内容要回到
+                  <button type="button" class="demo-tape is-green" data-tape-demo aria-pressed="false">原文语境</button>
+                  重新理解。
                 </p>
-                <button class="tape-reset" type="button" data-tape-reset>全部重新遮盖</button>
+                <div class="tape-demo-foot">
+                  <span class="tape-demo-hint">点击色块可反复遮盖与揭晓</span>
+                  <button class="tape-reset" type="button" data-tape-reset>全部重新遮盖</button>
+                </div>
               </div>
             </article>
 
             <article class="sig-card">
               <div class="sig-head">
                 <span class="feature-chip">同源双向</span>
-                <h3>大纲与思维导图，一份内容两种视角</h3>
-                <p>任意大纲一键切成导图，拖拽节点改结构会同步写回正文。结构只维护一次。</p>
+                <h3>大纲一改，思维导图跟着改</h3>
+                <p>任意大纲一键切换成导图，在画布上拖动节点改结构也会直接写回正文。同一份结构只维护一次。</p>
               </div>
               <button class="sig-media media-open" type="button" data-lightbox="assets/shot-mindmap.webp" aria-label="查看大纲与思维导图原图">
                 <img src="assets/shot-mindmap-900.webp" srcset="assets/shot-mindmap-900.webp 900w, assets/shot-mindmap.webp 1800w" sizes="(max-width: 980px) calc(100vw - 48px), 560px" width="1800" height="1125" alt="QNote 大纲与思维导图同源双向同步" loading="lazy" />
@@ -245,35 +277,58 @@
             <article class="sig-card">
               <div class="sig-head">
                 <span class="feature-chip">自动拆卡</span>
-                <h3>问答块写在正文里，按标题自动拆成背诵卡</h3>
-                <p>答案默认收起，逐条自测；背诵时还能原地编辑、对照原文，进度自动续上。</p>
+                <h3>写在正文里的问答块，就是现成的背诵卡</h3>
+                <p>问题作标题、答案默认收起，按 H1~H4 自动拆成卡片逐条自测；卡壳时能原地对照原文，进度自动续上。</p>
               </div>
               <div class="qa-demo-box">
-                <div class="qa-demo-q"><span>Q</span><strong>什么情况下，笔记才算真正被掌握？</strong></div>
+                <div class="qa-demo-q"><span>Q</span><strong>为什么「主动回忆」比反复重读记得更牢？</strong></div>
                 <div class="qa-demo-a" data-qa-answer hidden>
                   <span>A</span>
-                  <p>合上资料后能自己复述、能回答设问、能在试卷里做对。QNote 把这三步放进同一条路径：问答块自测、卡片背诵、试卷错题回收。</p>
+                  <p>重读带来的是「看懂了」的熟悉感，合上资料却可能什么也说不出来。主动提取会立刻暴露没记住的盲区，并把提取路径练得更深。</p>
                 </div>
-                <button class="qa-demo-toggle" type="button" data-qa-demo aria-expanded="false">展开答案核对</button>
+                <div class="qa-demo-foot">
+                  <button class="qa-demo-toggle" type="button" data-qa-demo aria-expanded="false">展开答案核对</button>
+                  <span class="qa-demo-tag">演示 · 实际卡片直接来自你的笔记</span>
+                </div>
               </div>
             </article>
 
             <article class="sig-card">
               <div class="sig-head">
                 <span class="feature-chip">双向回写</span>
-                <h3>任务从正文汇总，勾选后写回原文</h3>
-                <p>写在任何一篇笔记里的待办，都能在任务页按文件找回，完成后原文同步勾选。</p>
+                <h3>各篇笔记里的待办，勾选后同步回原文</h3>
+                <p>写在不同文档里的待办会自动汇总到任务页，不用手动搬清单。下面勾选两条试试双向写回：</p>
               </div>
-              <button class="sig-media media-open" type="button" data-lightbox="assets/shot-tasks.webp" aria-label="查看全库任务页原图">
-                <img src="assets/shot-tasks-900.webp" srcset="assets/shot-tasks-900.webp 900w, assets/shot-tasks.webp 1800w" sizes="(max-width: 980px) calc(100vw - 48px), 560px" width="1800" height="1125" alt="QNote 全库任务汇总与回写原文" loading="lazy" />
-              </button>
+              <div class="task-demo-box">
+                <div class="task-demo-list">
+                  <button type="button" class="task-demo-item" data-task-demo aria-pressed="false">
+                    <span class="task-demo-box-ui" aria-hidden="true"><svg><use href="#i-check" /></svg></span>
+                    <span class="task-demo-text">整理第三章错题里的易混概念</span>
+                    <small>备考计划.qn</small>
+                  </button>
+                  <button type="button" class="task-demo-item" data-task-demo aria-pressed="false">
+                    <span class="task-demo-box-ui" aria-hidden="true"><svg><use href="#i-check" /></svg></span>
+                    <span class="task-demo-text">重读「遗忘曲线」一节并补问答块</span>
+                    <small>认知心理学.md</small>
+                  </button>
+                  <button type="button" class="task-demo-item" data-task-demo aria-pressed="false">
+                    <span class="task-demo-box-ui" aria-hidden="true"><svg><use href="#i-check" /></svg></span>
+                    <span class="task-demo-text">完成一套 20 题限时小测</span>
+                    <small>今日复盘.qn</small>
+                  </button>
+                </div>
+                <div class="task-demo-foot">
+                  <span class="task-demo-status" data-task-status aria-live="polite">0 / 3 已完成 · 原文同步勾选</span>
+                  <button class="tape-reset" type="button" data-task-reset>重置演示</button>
+                </div>
+              </div>
             </article>
 
             <article class="sig-card">
               <div class="sig-head">
-                <span class="feature-chip">零负担记录</span>
-                <h3>闪念按天沉淀，值得展开时再转成笔记</h3>
-                <p>不建文件、不起标题，打开就写。按日时间轴保存为 Markdown，可加标签、待办、图片与时间胶囊。</p>
+                <span class="feature-chip">零负担速记</span>
+                <h3>一闪而过的想法，先按天存下来</h3>
+                <p>不建文件、不憋标题，打开就写。闪念按日归档为 Markdown，支持标签、待办、图片、情绪与时间胶囊，想展开时再转成正式笔记。</p>
               </div>
               <button class="sig-media media-open" type="button" data-lightbox="assets/shot-suiji.webp" aria-label="查看闪念时间轴原图">
                 <img src="assets/shot-suiji-900.webp" srcset="assets/shot-suiji-900.webp 900w, assets/shot-suiji.webp 1800w" sizes="(max-width: 980px) calc(100vw - 48px), 560px" width="1800" height="1125" alt="QNote 闪念按日时间轴与话题筛选" loading="lazy" />
@@ -284,11 +339,48 @@
               <div class="sig-head">
                 <span class="feature-chip">备考闭环</span>
                 <h3>笔记连着试卷，错题留到做对为止</h3>
-                <p>导入试卷、专项组卷、模考计分、全库错题本与考前急救包都在学习中心；到期复习排进「今日行动」，不必靠记忆惦记。</p>
+                <p>导入试卷、按章节标签专项组卷、限时模考计分、全库错题本和考前急救包都在学习中心；简答题按采分点自评，不定项少选计分可开关。今天的任务直接排进「今日行动」。点下面的错因标签，看看错题怎么归类：</p>
+                <button class="text-link media-link study-shot-link" type="button" data-lightbox="assets/shot-qa.webp">
+                  顺便看看问答背诵实拍
+                  <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
               </div>
-              <button class="sig-media media-open" type="button" data-lightbox="assets/shot-qa.webp" aria-label="查看问答专注背诵原图">
-                <img src="assets/shot-qa-900.webp" srcset="assets/shot-qa-900.webp 900w, assets/shot-qa.webp 1800w" sizes="(max-width: 980px) calc(100vw - 48px), 1100px" width="1800" height="1125" alt="QNote 问答块与专注背诵模式" loading="lazy" />
-              </button>
+              <div class="study-demo-box" role="group" aria-label="错题归因筛选演示">
+                <div class="study-demo-top">
+                  <div class="study-metric"><small>考试倒计时</small><strong>18 <em>天</em></strong></div>
+                  <div class="study-metric"><small>今日到期复习</small><strong>24 <em>项</em></strong></div>
+                  <div class="study-metric"><small>错题待回炉</small><strong data-study-count>4 <em>题</em></strong></div>
+                </div>
+                <div class="study-filter-pills" role="group" aria-label="按错因筛选错题">
+                  <button type="button" class="study-pill is-active" data-study-filter="all" aria-pressed="true">全部</button>
+                  <button type="button" class="study-pill" data-study-filter="confuse" aria-pressed="false">易混</button>
+                  <button type="button" class="study-pill" data-study-filter="careless" aria-pressed="false">粗心</button>
+                  <button type="button" class="study-pill" data-study-filter="unknown" aria-pressed="false">不会</button>
+                </div>
+                <ul class="study-rows">
+                  <li class="study-row" data-study-row="confuse">
+                    <span class="study-badge is-amber">易混</span>
+                    <span class="study-q">货币政策工具：再贴现率与公开市场业务的传导区别</span>
+                    <small>马原与经济学 · 错 2 次</small>
+                  </li>
+                  <li class="study-row" data-study-row="careless">
+                    <span class="study-badge is-blue">粗心</span>
+                    <span class="study-q">求极限时漏看分母趋于零的条件，符号写反</span>
+                    <small>高等数学 · 错 1 次</small>
+                  </li>
+                  <li class="study-row" data-study-row="unknown">
+                    <span class="study-badge is-rose">不会</span>
+                    <span class="study-q">不定积分换元法：三角换元三种情形的适用范围</span>
+                    <small>高等数学 · 待重做</small>
+                  </li>
+                  <li class="study-row" data-study-row="confuse">
+                    <span class="study-badge is-amber">易混</span>
+                    <span class="study-q">宪法修正案中关于监察委员会职权的表述</span>
+                    <small>法硕联考 · 错 3 次</small>
+                  </li>
+                </ul>
+                <p class="study-demo-caption">交互示意 · 界面中展示你的真实试卷、错因标签与复习队列</p>
+              </div>
             </article>
           </div>
         </div>
@@ -296,29 +388,29 @@
 
       <section class="section tour" id="tour">
         <div class="container">
-          <div class="section-heading section-heading-left" data-reveal>
-            <span class="section-kicker">真实界面</span>
-            <h2>九个场景，一套连贯的工作台。</h2>
-            <p>切换场景查看真实客户端界面，点击截图可开原图；下方还能现场切换配色与排版预览。</p>
+          <div class="section-head section-heading-left" data-reveal>
+            <span class="section-kicker">界面实拍</span>
+            <h2>九个场景，都是同一套桌面。</h2>
+            <p class="section-lead">点击切换场景，点击截图可看原图。下面每一张都是客户端实机截图，不是设计稿效果图。</p>
           </div>
           <div class="tour-sticky">
             <div class="tour-tabs" role="tablist" aria-label="产品界面场景">
-              <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-workspace" data-shot="shot-workspace" data-half="shot-workspace-900" data-width="1800" data-height="1125" data-title="三栏工作台" data-description="目录、正文、大纲与任务进度在同一窗口，切换不丢上下文。">工作台</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-split" data-shot="shot-split" data-half="shot-split-900" data-width="1800" data-height="1125" data-title="左右分屏对照" data-description="一边看资料，一边写笔记，长文整理不用来回切窗口。" tabindex="-1">分屏</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="shot-highlights" data-half="shot-highlights-900" data-width="1800" data-height="1125" data-title="三层高亮复盘" data-description="按重要度筛选摘录，一键定位回原文语境。" tabindex="-1">高亮复盘</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mindmap" data-shot="shot-mindmap" data-half="shot-mindmap-900" data-width="1800" data-height="1125" data-title="思维导图" data-description="同一份大纲切换视图，节点编辑会写回正文。" tabindex="-1">思维导图</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-tasks" data-shot="shot-tasks" data-half="shot-tasks-900" data-width="1800" data-height="1125" data-title="全库任务汇总" data-description="从各篇笔记汇总待办，勾选后写回原文。" tabindex="-1">任务</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="shot-calendar" data-half="shot-calendar-900" data-width="1800" data-height="1125" data-title="日历与热力图" data-description="月历、每日笔记与记录密度热力图在同一视图。" tabindex="-1">日历</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-suiji" data-shot="shot-suiji" data-half="shot-suiji-900" data-width="1800" data-height="1125" data-title="闪念时间轴" data-description="按日归档闪念，话题筛选与追记在同一时间线里。" tabindex="-1">闪念</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="shot-qa" data-half="shot-qa-900" data-width="1800" data-height="1125" data-title="问答专注背诵" data-description="问答块默认收起答案，在背诵模式里逐条核对掌握情况。" tabindex="-1">问答背诵</button>
-              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mobile" data-shot="shot-mobile" data-width="780" data-height="1688" data-title="Android 闪念" data-description="手机端按日浏览闪念与话题，与桌面共用同一套文件。" tabindex="-1">手机闪念</button>
+              <button class="tour-tab is-active" role="tab" aria-selected="true" aria-controls="tour-panel" id="tab-workspace" data-shot="shot-workspace" data-half="shot-workspace-900" data-width="1800" data-height="1125" data-title="三栏工作台" data-description="左侧目录、中间正文、右侧大纲同屏排布，新壳层用「已打开页面」浮层收纳多页切换，桌面更干净。">工作台</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-split" data-shot="shot-split" data-half="shot-split-900" data-width="1800" data-height="1125" data-title="左右分屏对照" data-description="一边读资料或 PDF，一边写笔记，分栏比例自由调整，长文整理不用来回切窗口。" tabindex="-1">分屏</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-highlights" data-shot="shot-highlights" data-half="shot-highlights-900" data-width="1800" data-height="1125" data-title="三层高亮复盘" data-description="按重要程度分三层摘录重点，复习时只看高亮层，点击即可跳回原文语境。" tabindex="-1">高亮复盘</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mindmap" data-shot="shot-mindmap" data-half="shot-mindmap-900" data-width="1800" data-height="1125" data-title="大纲 ↔ 思维导图" data-description="同一份大纲切换成导图视图，节点编辑与折叠状态双向同步回正文。" tabindex="-1">思维导图</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-tasks" data-shot="shot-tasks" data-half="shot-tasks-900" data-width="1800" data-height="1125" data-title="全库任务汇总" data-description="所有笔记里的待办自动汇总到这里，按来源文件分组，勾选后直接写回原文件。" tabindex="-1">任务</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-calendar" data-shot="shot-calendar" data-half="shot-calendar-900" data-width="1800" data-height="1125" data-title="日历与年度热力图" data-description="月历排布每日笔记与任务，年度热力图一眼看清记录密度与坚持节奏。" tabindex="-1">日历</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-suiji" data-shot="shot-suiji" data-half="shot-suiji-900" data-width="1800" data-height="1125" data-title="闪念时间轴" data-description="按日归档闪念、情绪与话题标签，支持追记、话题筛选与长图卡片分享。" tabindex="-1">闪念</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-qa" data-shot="shot-qa" data-half="shot-qa-900" data-width="1800" data-height="1125" data-title="问答专注背诵" data-description="答案默认收起，先回忆再逐条揭晓核对掌握程度，原文语境一屏对照。" tabindex="-1">问答背诵</button>
+              <button class="tour-tab" role="tab" aria-selected="false" aria-controls="tour-panel" id="tab-mobile" data-shot="shot-mobile" data-width="780" data-height="1688" data-title="Android 移动闪念" data-description="手机上随手记闪念、背卡片、看任务，接入自有 WebDAV / S3 后与电脑共用一套文件。" tabindex="-1">手机端</button>
             </div>
           </div>
           <div class="tour-panel" data-reveal id="tour-panel" role="tabpanel" aria-labelledby="tab-workspace">
             <div class="tour-caption">
               <div>
                 <h3 id="tour-title">三栏工作台</h3>
-                <p id="tour-description">目录、正文、大纲与任务进度在同一窗口，切换不丢上下文。</p>
+                <p id="tour-description">左侧目录、中间正文、右侧大纲同屏排布，新壳层用「已打开页面」浮层收纳多页切换，桌面更干净。</p>
               </div>
               <a id="tour-original" class="text-link" href="assets/shot-workspace.webp" target="_blank" rel="noopener">查看原图</a>
             </div>
@@ -332,38 +424,49 @@
                   width="1800"
                   height="1125"
                   alt="QNote 三栏工作台界面截图"
+                  loading="lazy"
                   decoding="async"
                 />
               </button>
             </div>
           </div>
 
-          <aside class="theme-strip" aria-labelledby="theme-strip-title">
+          <aside class="theme-strip" aria-labelledby="theme-strip-title" data-reveal>
             <div class="theme-strip-copy">
-              <span class="bento-tag">排版与主题</span>
-              <h3 id="theme-strip-title">10 套动态主题，4 种排版风格</h3>
-              <p>右侧可直接切换配色预览。正文另有「默认 / 卡片 / 蓝图 / 轻盈」4 套排版风格，切换后标题、章节装饰与纸面质感同步生效。</p>
+              <span class="bento-tag">界面主题与正文排版</span>
+              <h3 id="theme-strip-title">10 套界面主题，4 套正文排版</h3>
+              <p>主题只换界面氛围和强调色，不动笔记内容；正文另有「默认 / 卡片 / 蓝图 / 轻盈」4 套排版，控制标题装饰、纸面质感与代码块样式。点击右侧标签直接预览配色：</p>
               <button class="text-link media-link" type="button" data-lightbox="assets/settings-appearance.webp">
                 查看外观设置实拍
                 <svg aria-hidden="true"><use href="#i-arrow" /></svg>
               </button>
               <details class="dev-details">
-                <summary>开发者细节</summary>
+                <summary>主题与模板包分享</summary>
                 <p>主题包 <code>.qnote-theme.json</code> 与模板包 <code>.qnote-template.json</code> 支持一键导入导出；分享包只包含白名单内的设计变量。</p>
               </details>
             </div>
-            <div class="theme-demo-shell" data-theme-preview="sky">
+            <div class="theme-demo-shell" data-theme-preview="blueprint">
               <div class="theme-demo-pills" role="tablist" aria-label="在线主题预览">
-                <button type="button" class="theme-pill is-active" id="theme-tab-sky" role="tab" aria-selected="true" aria-controls="theme-demo-card" data-theme-demo="sky">晴空蓝</button>
-                <button type="button" class="theme-pill" id="theme-tab-paper" role="tab" aria-selected="false" aria-controls="theme-demo-card" data-theme-demo="paper" tabindex="-1">暖纸米</button>
-                <button type="button" class="theme-pill" id="theme-tab-forest" role="tab" aria-selected="false" aria-controls="theme-demo-card" data-theme-demo="forest" tabindex="-1">森林绿</button>
+                <button type="button" class="theme-pill is-active" id="theme-tab-blueprint" role="tab" aria-selected="true" aria-controls="theme-demo-card" data-theme-demo="blueprint">青蓝</button>
+                <button type="button" class="theme-pill" id="theme-tab-sage" role="tab" aria-selected="false" aria-controls="theme-demo-card" data-theme-demo="sage" tabindex="-1">清透青</button>
+                <button type="button" class="theme-pill" id="theme-tab-iris" role="tab" aria-selected="false" aria-controls="theme-demo-card" data-theme-demo="iris" tabindex="-1">暮光紫</button>
                 <button type="button" class="theme-pill" id="theme-tab-night" role="tab" aria-selected="false" aria-controls="theme-demo-card" data-theme-demo="night" tabindex="-1">静谧夜</button>
               </div>
-              <div class="theme-demo-card" id="theme-demo-card" role="tabpanel" aria-labelledby="theme-tab-sky" tabindex="0">
-                <div class="theme-demo-meta"><span>每日笔记 / 2026-12</span><span>蓝图 · 标准宽</span></div>
-                <h4>笔记摘录与复习</h4>
-                <p>把阅读、高亮与<mark>主动回忆</mark>放进同一条写作与验证路径里。</p>
-                <p class="theme-demo-note">这是配色预览，不是截图。切换配色，观察正文、标题与高亮的比例。</p>
+              <div class="theme-demo-card" id="theme-demo-card" role="tabpanel" aria-labelledby="theme-tab-blueprint" tabindex="0">
+                <div class="theme-demo-appbar">
+                  <span class="theme-demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>每日笔记 / 复习方法</span>
+                  <span class="theme-demo-pill-tag">蓝图排版</span>
+                </div>
+                <div class="theme-demo-body">
+                  <div class="theme-demo-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="theme-demo-article">
+                    <p class="theme-demo-meta"><span>阅读与复习</span><span>正文 15px</span></p>
+                    <h4>让复习发生在遗忘之前</h4>
+                    <p class="theme-demo-p">合上书先回忆一遍，再对照笔记里的<mark>关键结论</mark>检查盲区。</p>
+                    <div class="theme-demo-callout"><span aria-hidden="true">Q</span> 今天有哪三件事值得主动提取一遍？</div>
+                  </div>
+                </div>
               </div>
             </div>
           </aside>
@@ -374,53 +477,56 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <span class="section-kicker">完整能力</span>
-            <h2>一个工作台，覆盖从输入到交付。</h2>
-            <p class="section-lead">入口按用途分开，数据始终落在同一个本地文件夹里。常用动作还能通过命令面板 ⌘⇧P 一键直达。</p>
+            <h2>一个工作台，装下整套学习日常。</h2>
+            <p class="section-lead">功能入口按场景收进侧栏与菜单：找命令按 <kbd>⌘⇧P</kbd>，跳笔记按 <kbd>⌘P</kbd>，全文搜索按 <kbd>⌘K</kbd>。</p>
           </div>
 
           <div class="capability-grid" data-reveal>
             <article class="capability">
-              <h3>写作与排版</h3>
+              <div class="capability-title"><span class="capability-icon" aria-hidden="true"><svg><use href="#i-edit" /></svg></span><h3>写作与排版</h3></div>
               <ul>
-                <li>块级编辑：标题、表格、KaTeX 公式、Mermaid 图表、代码块</li>
+                <li>块级编辑：表格、KaTeX 公式、Mermaid 图表、代码块</li>
                 <li>四档正文宽度、标题折叠、拖拽调整表格列宽</li>
                 <li>左右分屏对照，PDF 原生阅读与右侧笔记</li>
                 <li>三层语义高亮、划线与页边批注</li>
-                <li>输入自动配对、全角 Markdown 与停笔校对</li>
+                <li>输入自动配对、全角 Markdown 与停笔中文校对</li>
               </ul>
             </article>
             <article class="capability">
-              <h3>复习与备考</h3>
+              <div class="capability-title"><span class="capability-icon" aria-hidden="true"><svg><use href="#i-book" /></svg></span><h3>复习与备考</h3></div>
               <ul>
                 <li>问答块、记忆胶带、划词制卡与边栏学习卡</li>
                 <li>H1~H4 标题自动拆卡，逐条揭晓、原地编辑</li>
-                <li>白纸盲写、试卷导入与专项组卷、模考计分</li>
-                <li>全库错题本、考前急救包与今日行动队列</li>
-                <li>18 项确定性文档整理规则，逐项开关、可回滚</li>
+                <li>白纸盲写、试卷导入与专项组卷、限时模考计分</li>
+                <li>全库错题本（错因归因）、考前急救包与今日行动</li>
+                <li>18 项确定性整理规则，逐项开关、可回滚</li>
               </ul>
             </article>
             <article class="capability">
-              <h3>日常与协同</h3>
+              <div class="capability-title"><span class="capability-icon" aria-hidden="true"><svg><use href="#i-clock" /></svg></span><h3>日常与节奏</h3></div>
               <ul>
                 <li>闪念按日时间轴、情绪话题与时间胶囊</li>
-                <li>全库任务汇总与原文回写、专注计时</li>
+                <li>全库任务汇总并写回原文、专注计时</li>
                 <li>月 / 周 / 日日历、年度热力图与每日笔记</li>
                 <li>可选接入 iCloud 等 CalDAV 日程</li>
                 <li>菜单栏速记面板与独立悬浮小窗</li>
               </ul>
             </article>
             <article class="capability">
-              <h3>文件与交付</h3>
+              <div class="capability-title"><span class="capability-icon" aria-hidden="true"><svg><use href="#i-file" /></svg></span><h3>文件与交付</h3></div>
               <ul>
                 <li><code>.qn</code> 与 <code>.md</code> 双格式，附件独立存放</li>
-                <li>本地加密保险箱与历史版本回溯</li>
-                <li>WebDAV / S3 同步，冲突保留副本</li>
-                <li>整库导出 Markdown，单篇导出 HTML / DOCX / PDF</li>
-                <li>网页剪摘与分享图导出</li>
+                <li>本地加密笔记（AES-256-GCM）与历史版本回溯</li>
+                <li>WebDAV / S3 同步，冲突自动保留副本</li>
+                <li>整库导出 Markdown，单篇导出 HTML / Word / PDF</li>
+                <li>网页剪摘与分享卡片、长图导出</li>
               </ul>
             </article>
           </div>
-          <p class="capability-note">全部解析、整理与统计都在本机完成，不接入在线模型，也不上传笔记内容。</p>
+          <p class="capability-note">
+            <svg aria-hidden="true"><use href="#i-shield" /></svg>
+            <span>所有解析、整理、检索与统计都在本机完成，不接入在线模型，也不上传笔记内容。</span>
+          </p>
         </div>
       </section>
 
@@ -429,232 +535,218 @@
           <div class="section-head" data-reveal>
             <span class="section-kicker">适合谁</span>
             <h2>为需要长期读、反复练的人而做。</h2>
-            <p class="section-lead">不追求把所有人装进同一套模板，只把阅读、备考与长期沉淀这条路径做扎实。</p>
+            <p class="section-lead">不追求把所有工作流塞进一个模板，只把阅读、备考与长期沉淀这条路做扎实。</p>
           </div>
           <div class="audience-grid" data-reveal>
             <article class="audience">
-              <span class="audience-num">01</span>
-              <h3>备考与考证</h3>
-              <p>看完讲义就做题，错题回到笔记，考前有急救包和专项组卷。学没学会，有记录和分数可查，不靠感觉。</p>
+              <span class="audience-num">01 · 备考考证</span>
+              <h3>考研、考公与职业证书</h3>
+              <p>讲义看完就做题，错题自动回收到错题本；考前用专项组卷和急救包查漏补缺，掌握多少看分数，不靠感觉。</p>
+              <p class="audience-tags">试卷组卷 · 错题归因 · 模考计时</p>
             </article>
             <article class="audience">
-              <span class="audience-num">02</span>
-              <h3>长期阅读与研究</h3>
-              <p>书、论文和课程资料收进同一个文件夹，大纲与导图同源、高亮能回原文，写长文时不被启动速度和界面打扰。</p>
+              <span class="audience-num">02 · 阅读研究</span>
+              <h3>论文、书籍与长文写作</h3>
+              <p>书、论文和课程资料收进同一个库，高亮能跳回原文，大纲能切成导图，写长文时直接左右分屏对照。</p>
+              <p class="audience-tags">PDF 精读 · 大纲导图 · 左右分屏</p>
             </article>
             <article class="audience">
-              <span class="audience-num">03</span>
-              <h3>在意数据归属的人</h3>
-              <p>不需要注册，文件就在自己指定的目录；同步只连自己的 WebDAV 或 S3，想换工具时整库导出 Markdown 和附件。</p>
+              <span class="audience-num">03 · 数据主权</span>
+              <h3>在意笔记归属与迁移的人</h3>
+              <p>不注册账号，文件放在自己指定的目录；同步只连自己的 WebDAV 或 S3，想换工具时随时整库导出 Markdown 和附件。</p>
+              <p class="audience-tags">纯本地文件 · 自有同步 · 整库带走</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="edge">
+      <section class="section edge" id="edge">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="section-kicker">差异</span>
-            <h2>把工具拼起来用的日常，和一条路径的区别。</h2>
-            <p class="section-lead">不是多一个记录入口，而是让记下来的东西在后面真的被用起来。</p>
+            <span class="section-kicker">差异对比</span>
+            <h2>少一点软件接力，多一条完整路径。</h2>
+            <p class="section-lead">下面这些来回导资料、重复维护格式的琐事，拼工具用的人大多遇到过。</p>
           </div>
-          <table class="compare">
+          <table class="compare" data-reveal>
             <thead>
               <tr>
-                <th>分开做时的常见成本</th>
-                <th>QNote 里怎么接上</th>
+                <th>把工具拼起来用时</th>
+                <th>在 QNote 里</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>笔记记完就放着，复习和考试要到另一个软件里重新开始。</td>
-                <td>问答块、记忆胶带和卡片直接从原文生成，试卷错题与今日行动接在同一条路径上。</td>
+                <td data-label="拼工具时">笔记记完就放着，复习和刷题要到另一个软件里重新开始。</td>
+                <td data-label="在 QNote 里">问答块、记忆胶带和卡片直接从原文生成，试卷错题与今日行动接在同一条路径上。</td>
               </tr>
               <tr>
-                <td>大纲、导图、复习卡片各存一份，改一个地方要同步好几处。</td>
-                <td>同一份文档切换视图，结构只维护一次，复习时随时回到原文语境。</td>
+                <td data-label="拼工具时">大纲、导图、复习卡片各存一份，改一处要同步好几处。</td>
+                <td data-label="在 QNote 里">同一份文档切换视图，结构只维护一次，复习时随时回到原文语境。</td>
               </tr>
               <tr>
-                <td>待办写在笔记里，几天后只记得「有件事」，却要翻遍文件夹。</td>
-                <td>任务页自动汇总全库待办，跳回原文、勾选后写回原文件。</td>
+                <td data-label="拼工具时">待办写在笔记里，几天后只记得「有件事」，却要翻遍文件夹。</td>
+                <td data-label="在 QNote 里">任务页自动汇总全库待办，能跳回原文，勾选后直接写回原文件。</td>
               </tr>
               <tr>
-                <td>闪念、日程、笔记分散在不同应用，日期和内容对不上。</td>
-                <td>闪念按天归档、日历按天回看笔记与任务，日程可选接自己的 CalDAV。</td>
+                <td data-label="拼工具时">闪念、日程、笔记分散在不同应用，日期和内容对不上。</td>
+                <td data-label="在 QNote 里">闪念按天归档、日历按天回看笔记与任务，日程可选接自己的 CalDAV。</td>
               </tr>
               <tr>
-                <td>数据留在别人的账号里，离开时要先想怎么导出来。</td>
-                <td>本地文件夹即真相：原子写盘、加密保险箱、历史版本，整库可导出 Markdown 与附件。</td>
+                <td data-label="拼工具时">数据留在别人的账号里，离开时要先研究怎么导出来。</td>
+                <td data-label="在 QNote 里">本地文件夹就是全部数据：原子写盘、加密笔记、历史版本，随时整库导出 Markdown 与附件。</td>
               </tr>
               <tr>
-                <td>整理和检索依赖在线服务，写多少都要先上传。</td>
-                <td>18 项确定性整理规则全部在本机运行；同步只连自己的 WebDAV / S3，不经过中转。</td>
+                <td data-label="拼工具时">整理和检索依赖在线服务，写多少都要先上传到云端。</td>
+                <td data-label="在 QNote 里">18 项确定性整理规则在本机运行；同步只连自己的 WebDAV / S3，不经过中转服务器。</td>
               </tr>
               <tr>
-                <td>桌面端安装包越来越重，打开先等一套浏览器内核。</td>
-                <td>Rust + Tauri 2 原生内核，macOS 安装包约 5.8 MB，打开即写。</td>
+                <td data-label="拼工具时">桌面安装包越来越臃肿，点一下图标先等半天。</td>
+                <td data-label="在 QNote 里">Rust + Tauri 2 原生内核，macOS DMG 安装包约 5.9 MB，打开即写。</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="section craft" id="craft">
+      <section class="section download-section" id="download">
         <div class="container">
           <div class="section-head" data-reveal>
-            <span class="section-kicker">工程与数据安全</span>
-            <h2>轻量、可预期，并且经得起长期存放。</h2>
-            <p class="section-lead">macOS 与 Android 共用同一套本地文件格式。下面是产品分层、写入保护与发版检查。</p>
-          </div>
-          <div class="arch" role="group" aria-label="QNote 四层架构">
-            <article>
-              <span>界面层</span>
-              <strong>React + TipTap</strong>
-              <p>编辑器、目录、学习中心和双端界面。视图层不直接读写文件系统。</p>
-            </article>
-            <article>
-              <span>桥接层</span>
-              <strong>Tauri IPC</strong>
-              <p>命令、事件、多窗口。界面与系统能力之间只走这一层。</p>
-            </article>
-            <article>
-              <span>核心层</span>
-              <strong>Rust</strong>
-              <p>原子写盘、历史版本、加解密、WebDAV / S3 / CalDAV。</p>
-            </article>
-            <article>
-              <span>数据层</span>
-              <strong>本地文件夹</strong>
-              <p>.qn / .md / 附件。同步盘可替换，整库可导出。</p>
-            </article>
-          </div>
-          <div class="craft-grid">
-            <article class="craft-card">
-              <h3>覆盖范围</h3>
-              <p>从写作、复习到任务和日历，都落在同一套本地文件上。</p>
-              <ul>
-                <li>macOS 与 Android 客户端</li>
-                <li>本地文件、同步与历史版本</li>
-                <li>安装包通过 GitHub Releases 发布</li>
-              </ul>
-            </article>
-            <article class="craft-card">
-              <h3>发版检查</h3>
-              <p>每次公开发布前，都要过同一组检查。</p>
-              <ul>
-                <li>类型检查与界面回归</li>
-                <li>文件读写、同步与导出测试</li>
-                <li>安装包在对应系统上安装打开</li>
-              </ul>
-            </article>
-            <article class="craft-card">
-              <h3>产品边界</h3>
-              <p>不接入在线模型，不做账号体系与插件运行时；边界写清楚，行为才可预期。</p>
-              <ul>
-                <li>不注册，数据默认留在本地</li>
-                <li>同步只连接你自己的网盘</li>
-                <li>导出后可用其他工具打开</li>
-              </ul>
-            </article>
-          </div>
-          <article class="case">
-            <span class="tag">数据安全</span>
-            <h3>写入失败时，原文件还在</h3>
-            <p>笔记、题库和配置都先写入同目录临时文件，确认完整后再替换原文件。读到损坏或未知格式时，文件进入只读保护，不会用空内容覆盖。</p>
-            <ol>
-              <li><span>落盘</span>先写临时文件，再替换原文件，避免写到一半留下半截内容。</li>
-              <li><span>保护</span>解析失败时锁定只读，并保留原文，方便用其他工具打开。</li>
-              <li><span>删除</span>删掉的笔记进入系统废纸篓，可以找回。</li>
-              <li><span>带走</span>整库可导出 Markdown 和附件，不依赖账号才能阅读。</li>
-            </ol>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="container about-grid">
-          <div>
-            <span class="section-kicker">关于</span>
-            <h2>Qingstudio</h2>
-            <p class="section-lead">QNote 由 Qingstudio 开发与维护。这是一款长期主义的本地笔记产品：把读、写、练和回顾接成一条路径，文件始终由使用者自己保管。</p>
-            <ul class="about-roles">
-              <li>本地笔记</li>
-              <li>备考与复习</li>
-              <li>macOS 与 Android</li>
-              <li>确定性整理</li>
-              <li>可选同步</li>
-              <li>整库导出</li>
-            </ul>
-          </div>
-          <aside class="contact-card" aria-label="联系方式">
-            <a class="contact-row" href="https://github.com/Qingstudio" target="_blank" rel="noopener noreferrer">
-              <span><strong>GitHub</strong><small>@Qingstudio</small></span>
-              <svg><use href="#i-arrow" /></svg>
-            </a>
-            <a class="contact-row" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer">
-              <span><strong>公开仓库</strong><small>Qingstudio/qnote</small></span>
-              <svg><use href="#i-arrow" /></svg>
-            </a>
-            <a class="contact-row" href="https://github.com/Qingstudio/qnote/issues" target="_blank" rel="noopener noreferrer">
-              <span><strong>问题与反馈</strong><small>通过 Issues 留言</small></span>
-              <svg><use href="#i-arrow" /></svg>
-            </a>
-            <div class="contact-row">
-              <span><strong>最近更新</strong><small><span data-qv>v0.1.22</span> · <time data-qv-date datetime="2026-12-24">2026-12-24</time></small></span>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="section" id="download">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <span class="section-kicker">下载</span>
-            <h2>开始把资料变成自己的。</h2>
-            <p class="section-lead">当前版本 <strong data-qv>v0.1.22</strong>，安装包在 GitHub Releases 公开发布。Android 公开构建为 <span data-qav>v0.1.22</span>。</p>
+            <span class="section-kicker">免费下载</span>
+            <h2>现在就把资料放回自己的文件夹。</h2>
+            <p class="section-lead">桌面端当前版本 <strong data-qv>v0.1.24</strong>，Android 公开构建为 <span data-qav>v0.1.22</span>。安装包通过 GitHub Releases 公开发布，下载即用，无需注册。</p>
           </div>
           <div class="download-grid">
             <article class="download-card" data-platform="mac">
-              <span class="tag">macOS</span>
+              <span class="tag">macOS · Apple Silicon</span>
               <h3>桌面端</h3>
-              <p>Apple Silicon 原生应用，安装包约 5.8 MB。笔记、附件、题库与历史版本都在本地磁盘。</p>
+              <p>专为 M 系列芯片编译的原生应用。DMG 安装包约 5.9 MB，断网也能完整使用写作、背诵与复习功能。</p>
               <ul>
-                <li>DMG 安装包，内含 QNote.app</li>
-                <li>菜单栏速记面板，关闭窗口后仍可常驻</li>
-                <li>命令面板 ⌘⇧P、左右分屏与悬浮小窗</li>
+                <li>标准 DMG 安装包，拖入「应用程序」即可</li>
+                <li>菜单栏速记面板，关闭主窗口后仍可常驻</li>
+                <li>命令面板 ⌘⇧P、笔记切换 ⌘P、分屏与悬浮小窗</li>
               </ul>
-              <a class="button button-primary" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">下载 macOS 版</a>
+              <a class="button button-primary" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">前往下载 macOS 版</a>
+              <a class="download-sub-link" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">在 Releases 页查看更新说明与校验值</a>
             </article>
             <article class="download-card" data-platform="android">
               <span class="tag">Android · <span data-qav>v0.1.22</span></span>
               <h3>移动端</h3>
-              <p>与桌面端共用同一套本地文件。接入自己的 WebDAV / S3 后，打开已有笔记库即可继续阅读、闪念和学习。</p>
+              <p>与桌面端共用同一套本地文件。接入自己的 WebDAV / S3 后，手机上接着看笔记、背卡片、记闪念。</p>
               <ul>
-                <li>arm64 APK，约 7.5 MB</li>
+                <li>arm64 APK 安装包，约 7.6 MB</li>
                 <li>卡片背诵、闪念与任务随手可用</li>
                 <li>专注计时走系统通知，切到后台也继续</li>
               </ul>
-              <a class="button button-primary" data-apk-link href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">下载 APK</a>
+              <a class="button button-primary" data-apk-link href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">直接下载 Android APK</a>
+              <a class="download-sub-link" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">直链下载慢？去 Releases 页手动下载</a>
             </article>
           </div>
-          <p class="sign-note"><strong>macOS 首次打开：</strong>安装包为本地签名、尚未公证。若系统拦截，请到「系统设置 → 隐私与安全性」选择仍要打开。</p>
+          <p class="sign-note">
+            <svg aria-hidden="true"><use href="#i-shield" /></svg>
+            <span><strong>macOS 首次打开：</strong>安装包目前为本地签名（ad-hoc），尚未做 Apple 公证。若提示无法验证开发者，请到「系统设置 → 隐私与安全性」点击「仍要打开」。</span>
+          </p>
         </div>
       </section>
 
-      <section class="section" id="faq">
+      <section class="section craft" id="craft">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-kicker">数据安全与边界</span>
+            <h2>轻量、可预期，笔记比软件活得久。</h2>
+            <p class="section-lead">工具可以换，笔记不能丢。QNote 把「不弄丢、不锁死、不乱传」写进了底层的文件读写方式。</p>
+          </div>
+
+          <div class="safety-grid" data-reveal>
+            <article class="safety-card">
+              <span class="safety-icon" aria-hidden="true"><svg><use href="#i-file" /></svg></span>
+              <h3>写入失败，原文件还在</h3>
+              <p>先写同目录临时文件，确认完整后再替换原文件，不会留下写到一半的坏档。</p>
+            </article>
+            <article class="safety-card">
+              <span class="safety-icon" aria-hidden="true"><svg><use href="#i-shield" /></svg></span>
+              <h3>解析异常，锁定只读</h3>
+              <p>读到损坏或未知格式的文件时进入只读保护，绝不用空白内容覆盖原文。</p>
+            </article>
+            <article class="safety-card">
+              <span class="safety-icon" aria-hidden="true"><svg><use href="#i-clock" /></svg></span>
+              <h3>删除与误改可找回</h3>
+              <p>删除的笔记一律进系统废纸篓，支持本地历史版本回溯，不直接抹掉数据。</p>
+            </article>
+            <article class="safety-card">
+              <span class="safety-icon" aria-hidden="true"><svg><use href="#i-download" /></svg></span>
+              <h3>想离开，随时整库带走</h3>
+              <p>整库可导出 Markdown 和全部附件，任何编辑器都能打开，不依赖账号。</p>
+            </article>
+          </div>
+
+          <div class="craft-grid">
+            <article class="craft-card">
+              <h3>密码只有你自己知道</h3>
+              <p>加密笔记使用 PBKDF2-AES-256-GCM（60 万次迭代派生密钥）。密码不存本地，遗忘后无法找回，请妥善保管。</p>
+            </article>
+            <article class="craft-card">
+              <h3>同步只走你自己的通道</h3>
+              <p>支持 WebDAV（内置坚果云限流保护）与 S3，数据直达你的网盘；日历日程可另接 iCloud 等 CalDAV。</p>
+            </article>
+            <article class="craft-card">
+              <h3>写清楚的产品边界</h3>
+              <p>不接在线 AI、不做账号体系、没有第三方插件运行时。功能少一点花哨，行为多一点可预期。</p>
+            </article>
+          </div>
+
+          <details class="craft-details">
+            <summary>开发者关心的技术架构、测试基线与发版检查</summary>
+            <div class="craft-details-body">
+              <div class="arch" role="group" aria-label="QNote 四层架构">
+                <article>
+                  <span>界面层</span>
+                  <strong>React + TipTap</strong>
+                  <p>编辑器、目录、学习中心和双端界面。视图层不直接读写文件系统。</p>
+                </article>
+                <article>
+                  <span>桥接层</span>
+                  <strong>Tauri IPC</strong>
+                  <p>命令、事件与多窗口通信，界面与系统能力之间只走这一层。</p>
+                </article>
+                <article>
+                  <span>核心层</span>
+                  <strong>Rust</strong>
+                  <p>原子写盘、历史版本、加解密、WebDAV / S3 / CalDAV。</p>
+                </article>
+                <article>
+                  <span>数据层</span>
+                  <strong>本地文件夹</strong>
+                  <p><code>.qn</code> / <code>.md</code> / 独立附件。同步盘可替换，整库可导出。</p>
+                </article>
+              </div>
+              <ul class="craft-release-list">
+                <li><strong>测试基线：</strong>类型检查、ESLint、Vitest 2,500+ 自动化测试用例与 Rust 单元测试随版本持续回归。</li>
+                <li><strong>发版检查：</strong>每次公开发布前检查文件读写、同步与导出链路，并在对应系统上实际安装验证安装包。</li>
+                <li><strong>发布与分发：</strong>macOS 与 Android 共用同一套本地文件格式，安装包统一在 GitHub Releases 发布。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
         <div class="container">
           <div class="section-head" data-reveal>
             <span class="section-kicker">常见问题</span>
-            <h2>你可能关心的事</h2>
+            <h2>下载前，你可能想问</h2>
           </div>
-          <div class="faq-list">
+          <div class="faq-list" data-reveal>
             <details class="faq-item" open>
-              <summary>笔记存在哪里？</summary>
-              <p>存在你选定的本地文件夹，格式是结构化 .qn 或标准 .md。不注册账号，也不会被静默上传。</p>
+              <summary>笔记存在哪里？会被上传吗？</summary>
+              <p>存在你选定的本地文件夹里，格式是结构化 <code>.qn</code> 或标准 <code>.md</code>，附件单独放在文件夹中。QNote 没有官方中转服务器，只有你自己配置了 WebDAV / S3 同步时，文件才会传到你的网盘。</p>
             </details>
             <details class="faq-item">
-              <summary>电脑和手机怎么同步？</summary>
-              <p>在设置里接入你自己的 WebDAV 或 S3；日程可以另接 CalDAV。数据不经过 QNote 的中转服务器，冲突时保留副本。</p>
+              <summary>Mac 首次打开提示「无法验证开发者」怎么办？</summary>
+              <p>安装包目前为本地签名（ad-hoc），尚未做 Apple 公证。请打开「系统设置 → 隐私与安全性」，在拦截提示处点击「仍要打开」即可正常启动。</p>
+            </details>
+            <details class="faq-item">
+              <summary>电脑和手机怎么同步？哪些数据会一起同步？</summary>
+              <p>在两端设置里接入同一个 WebDAV 或 S3 网盘（内置坚果云限流保护），日程可另接 CalDAV，冲突时自动保留副本。题库、错题本、做题与背诵记录等学习数据会一起同步；界面偏好、标签与收藏目前仍保存在本机。</p>
             </details>
             <details class="faq-item">
               <summary>整理笔记会调用在线 AI 吗？</summary>
@@ -662,57 +754,62 @@
             </details>
             <details class="faq-item">
               <summary>以后换工具，笔记带得走吗？</summary>
-              <p>可以。支持 Markdown 导入和整库导出，并保留附件目录。.qn 保存导图、胶带等扩展信息，.md 保证正文能被其他编辑器打开。</p>
+              <p>可以。支持 Markdown 导入和整库导出，并保留附件目录。<code>.md</code> 保证正文能被任何编辑器打开，<code>.qn</code> 则额外保留导图、胶带等扩展结构信息。</p>
             </details>
             <details class="faq-item">
               <summary>Windows 和 iPad 能用吗？</summary>
-              <p>目前公开下载的是 macOS Apple Silicon 与 Android。其他平台仍在验证，稳定后会放到 Releases。</p>
+              <p>目前公开下载的是 macOS Apple Silicon（M 系列芯片）与 Android（arm64）。其他平台仍在验证，稳定后会放到 GitHub Releases。</p>
             </details>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="about">
       <div class="container footer-cta">
         <div>
           <h2>把资料、练习和进度，收进自己的文件夹。</h2>
-          <p>macOS 与 Android 安装包在 GitHub Releases 公开发布。</p>
+          <p>免费下载 · 无需注册 · 数据只存在你自己的设备与网盘。</p>
         </div>
         <div class="hero-actions">
           <a class="button button-light" href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer" data-download-primary>下载客户端</a>
-          <a class="button button-outline-light" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="button button-outline-light" href="https://github.com/Qingstudio/qnote" target="_blank" rel="noopener noreferrer">GitHub 发布页</a>
         </div>
       </div>
       <div class="container footer-grid">
-        <div>
+        <div class="footer-brand">
           <a class="brand" href="#top">
             <img src="assets/qnote-mark.svg" width="28" height="28" alt="" />
             <span>QNote</span>
           </a>
           <p>本地优先的学习型笔记工作台</p>
+          <small>由 Qingstudio 开发与维护。写、读、问、背、回顾，都收在同一个文件夹里。</small>
         </div>
         <div class="footer-col">
           <span class="footer-label">产品</span>
           <a href="#highlights">核心特色</a>
-          <a href="#features">能力</a>
-          <a href="#tour">界面</a>
+          <a href="#tour">界面实拍</a>
+          <a href="#features">完整能力</a>
+          <a href="#download">免费下载</a>
         </div>
         <div class="footer-col">
-          <span class="footer-label">关于</span>
+          <span class="footer-label">了解与信任</span>
           <a href="#why">适合谁</a>
-          <a href="#edge">差异</a>
+          <a href="#edge">差异对比</a>
           <a href="#craft">数据安全</a>
+          <a href="#faq">常见问题</a>
         </div>
         <div class="footer-col">
-          <span class="footer-label">下载</span>
-          <a href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">macOS</a>
+          <span class="footer-label">资源与反馈</span>
+          <a href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
           <a data-apk-link href="https://github.com/Qingstudio/qnote/releases/latest" target="_blank" rel="noopener noreferrer">Android APK</a>
-          <span><span data-qv>v0.1.22</span> · <time data-qv-date datetime="2026-12-24">2026-12-24</time></span>
+          <a href="https://github.com/Qingstudio/qnote/issues" target="_blank" rel="noopener noreferrer">问题反馈（Issues）</a>
+          <span class="footer-status"><span data-qv>v0.1.24</span> · <time data-qv-date datetime="2026-12-28">2026-12-28</time></span>
         </div>
       </div>
       <div class="container footer-bottom">
-        <p>截图来自 QNote 客户端，界面可能随版本迭代。© 2026 QNote.</p>
+        <p>截图来自 QNote 客户端，界面可能随版本迭代。© 2026 Qingstudio · QNote</p>
+        <p>纯本地 · 无账号 · 格式开放</p>
       </div>
     </footer>
 
@@ -742,14 +839,35 @@
             "name": "QNote",
             "applicationCategory": "ProductivityApplication",
             "operatingSystem": ["macOS", "Android"],
-            "softwareVersion": "0.1.22",
-            "dateModified": "2026-12-24",
+            "softwareVersion": "0.1.24",
+            "dateModified": "2026-12-28",
             "inLanguage": "zh-CN",
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
             "author": { "@type": "Organization", "name": "Qingstudio", "url": "https://github.com/Qingstudio" },
             "downloadUrl": "https://github.com/Qingstudio/qnote/releases/latest",
             "description": "本地优先的学习型笔记工作台：长文写作、三层高亮、大纲导图、记忆胶带、问答背诵、试卷错题与闪念任务，全部落在同一个本地文件夹。"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://qingstudio.github.io/qnote/#faq-schema",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "笔记存在哪里？会被上传吗？",
+                "acceptedAnswer": { "@type": "Answer", "text": "存在你选定的本地文件夹里，格式为 .qn 或 .md。QNote 没有官方中转服务器，只有配置自有 WebDAV / S3 同步时才会传到你的网盘。" }
+              },
+              {
+                "@type": "Question",
+                "name": "整理笔记会调用在线 AI 吗？",
+                "acceptedAnswer": { "@type": "Answer", "text": "不会。文档整理是 18 项本机确定性规则，检索、制卡与统计也全部在本地完成。" }
+              },
+              {
+                "@type": "Question",
+                "name": "以后换工具，笔记带得走吗？",
+                "acceptedAnswer": { "@type": "Answer", "text": "可以。支持 Markdown 导入和整库导出并保留附件目录，不依赖账号。" }
+              }
+            ]
           }
         ]
       }
